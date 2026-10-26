@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+# outputs of the regeneration pipeline (scripts/ROOT layout)
+benchmarks/*/scripts/data/
+benchmarks/*/scripts/results*/
+benchmarks/*/scripts/weights/
+benchmarks/*/scripts/logs/
+benchmarks/*/scripts/next_run/
+benchmarks/*/scripts/tier1_run/
+benchmarks/*/scripts/future_run/
+hf_token*
