@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-19T00:41:07-04:00",
+  "alphagenome_version": "0.10.0",
+  "model_version": "server default (created with model_version=None)",
+  "model_version_options": [
+    "ALL_FOLDS",
+    "FOLD_0",
+    "FOLD_1",
+    "FOLD_2",
+    "FOLD_3"
+  ],
+  "sequence_length": 1048576,
+  "scorers": [
+    "ATAC",
+    "CONTACT_MAPS",
+    "DNASE",
+    "CHIP_TF",
+    "CHIP_HISTONE",
+    "CAGE",
+    "PROCAP",
+    "RNA_SEQ",
+    "SPLICE_SITES",
+    "SPLICE_SITE_USAGE",
+    "SPLICE_JUNCTIONS",
+    "POLYADENYLATION"
+  ],
+  "n_variants": 12,
+  "ref_check": "all 12 REF alleles match hg38 (UCSC REST API)"
+}

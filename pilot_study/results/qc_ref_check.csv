@@ -1,0 +1,13 @@
+variant_id,chrom,pos,ref_expected,ref_observed,match
+v01,chr17,43106455,C,C,True
+v02,chr17,43106534,C,C,True
+v03,chr17,43104968,T,T,True
+v04,chr17,43057147,C,C,True
+v05,chr17,43070923,C,C,True
+v06,chr17,43057063,GGG,GGG,True
+v07,chr17,43057055,T,T,True
+v08,chr17,43051048,C,C,True
+v09,chr17,43082453,A,A,True
+v10,chr17,43064004,G,G,True
+v11,chr17,43092919,G,G,True
+v12,chr17,43091432,T,T,True

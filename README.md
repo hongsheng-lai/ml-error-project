@@ -16,3 +16,12 @@ pip install numpy pandas
 python evaluate.py --pred alphagenome/predictions_rna.tsv --normalize none   # AlphaGenome reference numbers
 python benchmark_inputs.py --length 131072 --head 3                          # REF/ALT inputs for your model
 ```
+
+## Pilot study
+
+[`pilot_study/`](pilot_study) is a separate, self-contained study, not a benchmark: 12 BRCA1 variants
+scored two ways — AlphaGenome's splicing quantile (`splice_max_q`) and DeepMind's AVI score
+(`avi_phred`) — and tested against their ClinVar classification. The variant panel, class coding,
+primary score and test direction were fixed in advance and are not revised. This is to verify that a sequence-to-function model can at least recover meaningful variant effect classes.
+
+- [`pilot_study/README.md`](pilot_study) — the write-up with figures, and how to regenerate `results/`

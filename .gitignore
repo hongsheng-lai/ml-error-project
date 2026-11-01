@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
+.DS_Store
+
 # outputs of the regeneration pipeline (scripts/ROOT layout)
 benchmarks/*/scripts/data/
 benchmarks/*/scripts/results*/
@@ -9,3 +11,15 @@ benchmarks/*/scripts/next_run/
 benchmarks/*/scripts/tier1_run/
 benchmarks/*/scripts/future_run/
 hf_token*
+
+# third-party papers and md
+pilot_study/reference/
+pilot_study/*.md
+!pilot_study/README.md
+
+# transient run logs
+benchmarks/*/repro_api/results/run_api.log
+benchmarks/*/repro_api/results/errors_api.tsv
+
+# still-going analysis
+benchmarks/*/gpn_star/

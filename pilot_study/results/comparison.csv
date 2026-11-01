@@ -1,0 +1,10 @@
+metric,value,detail
+spearman_splice_vs_avi,0.8909090909090909,"two-sided p = 0.0005, n = 10"
+mean_fi_MERGED_SPLICING,0.04141206449518597,class code 0
+mean_fi_ALPHAMISSENSE,0.011418070644140235,class code 0
+mean_fi_MERGED_SPLICING,0.01547699002549045,class code 1
+mean_fi_ALPHAMISSENSE,0.0,class code 1
+mean_fi_MERGED_SPLICING,0.9690356254577636,class code 2
+mean_fi_ALPHAMISSENSE,0.0,class code 2
+mean_fi_MERGED_SPLICING,0.8524245619773865,class code 3
+mean_fi_ALPHAMISSENSE,0.0,class code 3

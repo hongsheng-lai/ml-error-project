@@ -1,0 +1,13 @@
+variant_id,vcv,hgvs_c,consequence,clinvar_class,chrom,pos,ref,alt
+v01,37446,c.212+1G>A,splice donor,Pathogenic,chr17,43106455,C,T
+v02,37404,c.135-1G>T,splice acceptor,Pathogenic,chr17,43106534,C,A
+v03,37450,c.213-12A>G,intron cryptic acceptor (splice),Pathogenic,chr17,43104968,T,C
+v04,55451,c.5194-12G>A,intron acceptor region (splice),Pathogenic,chr17,43057147,C,T
+v05,267562,c.4986+5G>C,intron donor +5 (splice),Likely pathogenic,chr17,43070923,C,G
+v06,17677,c.5266dup,frameshift,Pathogenic,chr17,43057063,GGG,GGGG
+v07,232795,c.5274A>G,synonymous,Likely benign,chr17,43057055,T,C
+v08,125824,c.5332+15G>C,intron,Likely benign,chr17,43051048,C,G
+v09,125703,c.4308T>C,synonymous,Benign,chr17,43082453,A,G
+v10,125760,c.5075-53C>T,intron,Benign,chr17,43064004,G,A
+v11,41812,c.2612C>T,missense,Benign,chr17,43092919,G,A
+v12,37566,c.4096+3A>G,intron donor +3 (splice),Uncertain significance,chr17,43091432,T,C
