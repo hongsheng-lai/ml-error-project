@@ -159,6 +159,14 @@ python run/merge_results.py --results results_benchmark --manifest data/processe
 GPU runs are not bit-identical across jobs. A repeat of the same call in another job differs by a median 0.05 MAD
 (0.4× the +128 floor); within one job, repeats are bit-identical.
 
+## Additional arms
+
+Self-contained directories that reuse this benchmark's inputs without changing anything above.
+
+| arm | what it varies | status |
+|---|---|---|
+| [`repro_api/`](repro_api) | **access path.** Replays `data/calls.tsv` through the hosted AlphaGenome API instead of local `all-folds` weights. Keeps the original `call_id`s, so `evaluate.py` runs on its output unchanged | all 3 axes reproducible; hosted model is a different checkpoint, so expect per-call differences ≈ the RNA_SEQ floor and ρ deltas of 0.03–0.06 |
+
 ## Citation / contact
 
 Hong-Sheng Lai, Salzberg lab, Johns Hopkins University. Part of the AlphaGenome context-robustness study
