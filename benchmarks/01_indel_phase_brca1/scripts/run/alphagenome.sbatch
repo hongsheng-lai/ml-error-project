@@ -13,7 +13,7 @@ set -euo pipefail
 ROOT=${AG_ROOT:-$SLURM_SUBMIT_DIR}; cd "$ROOT"
 module load "${ANACONDA_MODULE:-anaconda3/2024.02-1}"
 eval "$(conda shell.bash hook)"
-conda activate "${ENV_DIR:-$HOME/envs/alphagenome_brca1}"
+conda activate "${ENV_DIR:-$HOME/.conda/envs/alphagenome2}"
 export XLA_PYTHON_CLIENT_MEM_FRACTION=0.95 TF_CPP_MIN_LOG_LEVEL=2 HF_HUB_OFFLINE=1
 echo "host=$(hostname) job=${SLURM_JOB_ID} task=${SLURM_ARRAY_TASK_ID:-NA} start=$(date)"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv || true

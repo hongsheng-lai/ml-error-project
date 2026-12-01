@@ -7,12 +7,12 @@ Takes every GRCh38-context call of the three runs whose family is baseline / shi
 focal variant is the only edit), plus the float32 control calls, and writes
   data/variants.tsv                       focal variants (Pathogenic, Benign SNV, Benign indel) with |length change|
   data/calls.tsv                          one row = one model input: (variant, representation, window offset, strand)
-  alphagenome/fp32_control_calls.tsv      the same kind of rows, re-scored with float32 compute (precision floor control)
+  alphagenome1_local/fp32_control_calls.tsv      the same kind of rows, re-scored with float32 compute (precision floor control)
   data/reference/grch38_chr17_41.5-44.7M.fa.gz
-  alphagenome/summary.tsv.gz              per call: one score per scorer and the change vs the same variant's baseline
-  alphagenome/rna_seq_brca1_tracks.npz    per call: raw RNA-seq BRCA1 scores for all RNA-seq tracks
-  alphagenome/predictions_rna.tsv         per call: the scalar used by evaluate.py (RNA-seq BRCA1, MAD units)
-  alphagenome/scorer_floor.tsv            per scorer: the +128 bp floor used for change / floor
+  alphagenome1_local/summary.tsv.gz              per call: one score per scorer and the change vs the same variant's baseline
+  alphagenome1_local/rna_seq_brca1_tracks.npz    per call: raw RNA-seq BRCA1 scores for all RNA-seq tracks
+  alphagenome1_local/predictions_rna.tsv         per call: the scalar used by evaluate.py (RNA-seq BRCA1, MAD units)
+  alphagenome1_local/scorer_floor.tsv            per scorer: the +128 bp floor used for change / floor
 Scores and changes are computed exactly as in run/ag_data.py (per-track MAD over the 1,589 core Pathogenic baselines).
 """
 import argparse, gzip, os, shutil
@@ -22,7 +22,7 @@ import ag_data as A
 ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True)
 args = ap.parse_args()
 OUT = args.out
-for d in ("data/reference", "alphagenome"):
+for d in ("data/reference", "alphagenome1_local"):
     os.makedirs(f"{OUT}/{d}", exist_ok=True)
 FAMS = ["baseline", "shift", "rc", "repr"]
 SCS = [s for s in A.SCORERS if len(A.SC[s])]
@@ -78,21 +78,21 @@ for s in SCS:
     S[f"change_{s}"] = A.change(R[bi], R, A.SC[s])
 S["change_all"] = A.change(R[bi], R)
 S["rna_brca1_raw_mean"] = np.nanmean(R[:, A.RNA], 1)
-S.round(6).to_csv(f"{OUT}/alphagenome/summary.tsv.gz", sep="\t", index=False, compression="gzip")
+S.round(6).to_csv(f"{OUT}/alphagenome1_local/summary.tsv.gz", sep="\t", index=False, compression="gzip")
 
 feat = A.FEAT.iloc[A.RNA][["scorer", "gene", "track"]]
-np.savez_compressed(f"{OUT}/alphagenome/rna_seq_brca1_tracks.npz", call_id=C.call_id.to_numpy(), raw=R[:, A.RNA],
+np.savez_compressed(f"{OUT}/alphagenome1_local/rna_seq_brca1_tracks.npz", call_id=C.call_id.to_numpy(), raw=R[:, A.RNA],
                     track=feat.track.to_numpy().astype(str), mad=A.MAD[A.RNA].astype(np.float32))
 C = C.drop(columns=["var_type"])
 C[C.dtype == "bfloat16"].drop(columns=["dtype"]).to_csv(f"{OUT}/data/calls.tsv", sep="\t", index=False)   # the benchmark inputs
-C[C.dtype == "float32"].to_csv(f"{OUT}/alphagenome/fp32_control_calls.tsv", sep="\t", index=False)     # AlphaGenome-only precision control
-S[["call_id", "score_RNA_SEQ"]].rename(columns={"score_RNA_SEQ": "score"}).round(6).to_csv(f"{OUT}/alphagenome/predictions_rna.tsv", sep="\t", index=False)
+C[C.dtype == "float32"].to_csv(f"{OUT}/alphagenome1_local/fp32_control_calls.tsv", sep="\t", index=False)     # AlphaGenome-only precision control
+S[["call_id", "score_RNA_SEQ"]].rename(columns={"score_RNA_SEQ": "score"}).round(6).to_csv(f"{OUT}/alphagenome1_local/predictions_rna.tsv", sep="\t", index=False)
 
 # floor: median change at +128 bp over the 1,589 core Pathogenic variants (bfloat16), as in run/tier1_analysis.py
 R0P, R128P = A.get("baseline", "L1048576", A.V_ALL)[0], A.get("shift", "tau128", A.V_ALL)[0]
 pd.DataFrame({"scorer": SCS, "n_tracks": [len(A.SC[s]) for s in SCS],
               "floor_change_offset128": [float(np.nanmedian(A.change(R0P, R128P, A.SC[s]))) for s in SCS]}).round(6) \
-    .to_csv(f"{OUT}/alphagenome/scorer_floor.tsv", sep="\t", index=False)
+    .to_csv(f"{OUT}/alphagenome1_local/scorer_floor.tsv", sep="\t", index=False)
 
 with open(f"{A.ROOT}/data/processed/ref/grch38_chr17_41.5-44.7M.fa", "rb") as fi, gzip.open(f"{OUT}/data/reference/grch38_chr17_41.5-44.7M.fa.gz", "wb") as fo:
     shutil.copyfileobj(fi, fo)

@@ -39,7 +39,7 @@ def med_ci(x, n=1000):
     return [round(float(np.median(x)), 3)] + ci([np.median(rng.choice(x, len(x))) for _ in range(n)])
 
 
-# per-scorer floor (median change at +128 over the 1,589 Pathogenic variants), as in analysis_v2 A1
+# per-scorer floor (median change at +128 over the 1,589 Pathogenic variants)
 R0P = get("baseline", "L1048576", V_ALL)[0]; R128P = get("shift", "tau128", V_ALL)[0]
 FLOOR = np.array([np.nanmedian(change(R0P, R128P, SC[s])) for s in SCS])
 
@@ -51,8 +51,8 @@ def fold(Ra, Rb):
 
 
 def fold_cell(Ra, Rb):
-    """Cell summary as in analysis_v2 A1: geometric mean over scorers of median_v c_s(v) / f_s."""
-    med = np.maximum(np.array([np.nanmedian(change(Ra, Rb, SC[s])) for s in SCS]) / FLOOR, 0.1)   # as analysis_v2 A1
+    """Cell summary: geometric mean over scorers of median_v c_s(v) / f_s."""
+    med = np.maximum(np.array([np.nanmedian(change(Ra, Rb, SC[s])) for s in SCS]) / FLOOR, 0.1)
     return float(np.exp(np.nanmean(np.log(med))))
 
 
@@ -187,7 +187,7 @@ for f, c in [("shift", f"tau{t}") for t in [1, 4, 16, 37, 64, 128, 129]] + [("rc
                       "rna_change": round(float(np.nanmedian(np.abs(score(R[mm], "RNA_SEQ") - r0[mm]))), 3)}
     fc[clab(f, c)] = d
 t3["fold_by_condition"] = fc
-# length x phase for Benign indels (RNA |change|), as Fig. Q3c
+# length x phase for Benign indels (RNA |change|)
 lp = {}
 for lab, m in [("Benign indel", bi), ("Pathogenic indel", fs_ | oi)]:
     d = {}
@@ -263,7 +263,7 @@ pairs = {"L+ vs L- (v2 RC effect)": (L0, Lr), "R+ vs R-": (Rp, Rr), "L+ vs R- (s
          "R+ vs L- (same anchor in model frame)": (Rp, Lr), "L+ vs R+": (L0, Rp), "L- vs R-": (Lr, Rr)}
 t4["rc_pairs_fold"] = {nm: med_ci(fold(a[okr], b[okr]), 300) for nm, (a, b) in pairs.items()}
 t4["rc_pairs_rna_spearman"] = {nm: round(spearman(score(a[okr], "RNA_SEQ"), score(b[okr], "RNA_SEQ")), 3) for nm, (a, b) in pairs.items()}
-# per scorer, contact maps / ChIP-TF (where v2 saw the RC blow-up)
+# per scorer, contact maps / ChIP-TF
 t4["rc_pairs_per_scorer"] = {nm: {s: round(float(np.nanmedian(change(a[okr], b[okr], SC[s]) / FLOOR[SCS.index(s)])), 2) for s in ["CONTACT_MAPS", "CHIP_TF", "RNA_SEQ", "DNASE"]}
                              for nm, (a, b) in pairs.items()}
 res["T4_representation"] = t4

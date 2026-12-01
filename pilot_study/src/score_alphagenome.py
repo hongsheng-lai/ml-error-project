@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import RESULTS, load_variants
 
 from alphagenome.data import genome
-from alphagenome.models import dna_client, variant_scorers
+from alphagenome.models.v1 import dna_client, variant_scorers
 import alphagenome
 
 SEQ_LEN = 2**20
@@ -50,7 +50,6 @@ def score_all(model, variants, scorers):
         interval = var.reference_interval.resize(SEQ_LEN)
         adatas = model.score_variant(interval=interval, variant=var,
                                      variant_scorers=list(scorers.values()))
-        # The plan reuses `df` here as a loop variable; use `tidy` instead.
         tidy = variant_scorers.tidy_scores(adatas, match_gene_strand=True)
         # tidy_scores fills variant_id with the Variant object itself, which is
         # unhashable and not parquet-serialisable. Replace it with our string id.

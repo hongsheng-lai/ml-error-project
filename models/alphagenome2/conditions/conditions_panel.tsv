@@ -1,0 +1,2 @@
+condition	biosample_name	rna_seq	splice_sites	splice_site_usage	scorer	tracks	frozen_on	used_by
+UBERON:0008367	breast epithelium	observed	observed	observed	RNA_SEQ = GeneMaskLFCScorer(RNA_SEQ, DIFF_MEAN), gene BRCA1	all 5 RNA-seq tracks returned for the condition	2026-11-22	benchmark 01; benchmark 02

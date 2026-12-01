@@ -9,8 +9,8 @@
 ### Environment
 
 ```bash
-conda create -n AlphaGenome python=3.11 -y && conda activate AlphaGenome
-pip install alphagenome pandas numpy scipy matplotlib python-dotenv pyarrow pyfaidx
+conda env create -f ../environment/alphagenome2.yml   # once; shared env for every AlphaGenome script in the repo
+conda activate alphagenome2
 ```
 
 Put the API key in `~/.env`, outside this repository:
@@ -27,12 +27,11 @@ set `HG38_FASTA=/path/to/hg38.fa` and it will be read with pyfaidx.
 ### Run, in order
 
 ```bash
-conda activate AlphaGenome
+conda activate alphagenome2
 python src/qc_ref_check.py        # step 1 — REF check against hg38, hard stop on mismatch
 python src/score_alphagenome.py   # step 2 — Experiment 1
 python src/score_avi.py           # step 3 — Experiment 2
 python src/stats.py               # step 4 — all tests (~25 min; permutations dominate)
-python src/plot.py                # step 5 — figures
 ```
 
 The scripts take no arguments and resolve every path from their own location, so they run from any
@@ -111,7 +110,7 @@ Two further controls passed:
 
 ## 3. Experiment 1 — AlphaGenome's splicing score
 
-![Figure 1: AlphaGenome splicing score vs ClinVar class](results/fig1_alphagenome_vs_clinvar.png)
+Figure 1: `results/fig1_alphagenome_vs_clinvar.png` (not in the repo).
 
 **Figure 1. (A)** One point per variant, ClinVar class on x. Filled circles are splice-region variants, open squares other consequences, the open triangle the frameshift blind-spot control, grey the VUS. Short bars mark class medians. **(B)** Max |quantile score| for BRCA1 in each of the four relevant outputs, rows sorted by class then score.
 
@@ -142,7 +141,7 @@ Two consequences. First, the rank-based tests are unaffected — rank order is p
 
 The raw scale, by contrast, separates cleanly and needs no special pleading: **pathogenic splice variants 2.98 – 7.12, everything else 0.045 – 0.42** — a 7-fold gap between the weakest pathogenic and the strongest benign, with no overlap.
 
-![Figure 3: raw-scale heatmap](results/fig3_raw_scale_heatmap.png)
+Figure 3: `results/fig3_raw_scale_heatmap.png` (not in the repo).
 
 **Figure 3 (supplementary).** The same per-output breakdown as Figure 1B, on the raw score scale. `SPLICE_JUNCTIONS` carries essentially the whole signal, and the benign/pathogenic gap is obvious where the quantile version is flat.
 
@@ -173,7 +172,7 @@ The conclusion does not hinge on the choice of collapse rule. Expression log-fol
 
 ## 4. Experiment 2 — the AVI score
 
-![Figure 2: AVI vs ClinVar](results/fig2_avi_vs_clinvar.png)
+Figure 2: `results/fig2_avi_vs_clinvar.png` (not in the repo).
 
 **Figure 2. (C)** AVI PHRED by ClinVar class, coloured by the feature that contributed most. Dashed lines mark AVI 10 (top 10% of SNVs genome-wide) and AVI 20 (top 1%). **(D)** The two experiments against each other.
 

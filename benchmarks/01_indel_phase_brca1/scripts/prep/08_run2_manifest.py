@@ -1,4 +1,4 @@
-"""Run-2 manifest (next_run/PLAN.md): Part A (robustness experiments) + Part B (calibration mini-test).
+"""Run-2 manifest: Part A (robustness experiments) + Part B (calibration mini-test).
 
 Outputs  next_run/calls.tsv   one row = one score_variant() call; columns of run 1 + strand, edit_key, part, exp
          next_run/edits.json  edit_key -> [[start0, end0, alt, ref], ...] (see run/contexts.py)
@@ -18,7 +18,7 @@ CTX_START, CTX_END = 41_500_000, 44_700_000
 L = 1 << 20
 SEED = 20261015
 E1_SHIFTS = [4, 16, 129]
-B_PHASES = [28, 51, 75, 97]                 # Part B random phases (spread over (0,128), fixed in PLAN.md)
+B_PHASES = [28, 51, 75, 97]                 # Part B phases, spread over (0, 128)
 B3_SHIFTS = [1, 16, 37]
 BANDS = {"A": (10, 1_000), "B": (1_000, 10_000), "C": (10_000, 100_000), "D": (100_000, 10**9)}
 HG002 = ["HG002.maternal", "HG002.paternal"]
