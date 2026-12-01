@@ -17,7 +17,7 @@ BENCH = os.path.dirname(ROOT)
 ap = argparse.ArgumentParser(); ap.add_argument("--fp32", action="store_true")
 args = ap.parse_args()
 
-C = pd.read_csv(f"{BENCH}/alphagenome/fp32_control_calls.tsv" if args.fp32 else f"{BENCH}/data/calls.tsv", sep="\t")
+C = pd.read_csv(f"{BENCH}/alphagenome1_local/fp32_control_calls.tsv" if args.fp32 else f"{BENCH}/data/calls.tsv", sep="\t")
 V = pd.read_csv(f"{BENCH}/data/variants.tsv", sep="\t").set_index("var_idx")
 M = C.assign(clinvar_id=V.clinvar_id.reindex(C.var_idx).to_numpy(), chrom="chr17", var_type=V.var_type.reindex(C.var_idx).to_numpy(),
              context="grch38", benign_key="", hap_scaffold_pos0=-1, edit_key="")

@@ -1,0 +1,248 @@
+{
+ "n_brca1_records": 15356,
+ "by_class": {
+  "other": 7491,
+  "P/LP": 4117,
+  "B/LB": 3748
+ },
+ "snv_by_class": {
+  "other": 7152,
+  "B/LB": 3491,
+  "P/LP": 1027
+ },
+ "expert_panel_3star": {
+  "P/LP": 2284,
+  "B/LB": 1114,
+  "other": 28
+ },
+ "multi_allele_records_with_brca1": {
+  "Haplotype": 6
+ },
+ "multi_allele_records_interpreted": 6,
+ "mnv_records": 85,
+ "mnv_records_all_parts_classified": 54,
+ "mnv_examples": [
+  {
+   "pos": "43045740",
+   "ref": "GT",
+   "alt": "TG",
+   "cls": "other",
+   "hgvs_c": "5529_5530delinsCA",
+   "hgvs_p": "Leu1844Ile",
+   "parts": "['other', 'B/LB']"
+  },
+  {
+   "pos": "43045759",
+   "ref": "CC",
+   "alt": "AG",
+   "cls": "P/LP",
+   "hgvs_c": "5510_5511delinsCT",
+   "hgvs_p": "Trp1837Ser",
+   "parts": "['P/LP', 'other']"
+  },
+  {
+   "pos": "43045781",
+   "ref": "GC",
+   "alt": "CT",
+   "cls": "other",
+   "hgvs_c": "5488_5489delinsAG",
+   "hgvs_p": "Ala1830Arg",
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43045802",
+   "ref": "GC",
+   "alt": "AA",
+   "cls": "P/LP",
+   "hgvs_c": "5468-1_5468delinsTT",
+   "hgvs_p": NaN,
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43049164",
+   "ref": "CCACA",
+   "alt": "TCACT",
+   "cls": "P/LP",
+   "hgvs_c": "5359_5363delinsAGTGA",
+   "hgvs_p": "Cys1787_Gly1788delinsSerAsp",
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43049166",
+   "ref": "AC",
+   "alt": "CT",
+   "cls": "P/LP",
+   "hgvs_c": "5360_5361delinsAG",
+   "hgvs_p": "Cys1787Ter",
+   "parts": "['other', 'P/LP']"
+  },
+  {
+   "pos": "43049172",
+   "ref": "CT",
+   "alt": "GG",
+   "cls": "other",
+   "hgvs_c": "5354_5355delinsCC",
+   "hgvs_p": "Gln1785Pro",
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43049494",
+   "ref": "TTT",
+   "alt": "CTG",
+   "cls": "B/LB",
+   "hgvs_c": "5333-302_5333-300delinsCAG",
+   "hgvs_p": NaN,
+   "parts": "['B/LB', 'B/LB']"
+  },
+  {
+   "pos": "43057053",
+   "ref": "TT",
+   "alt": "CA",
+   "cls": "other",
+   "hgvs_c": "5275_5276delinsTG",
+   "hgvs_p": "Lys1759Trp",
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43063340",
+   "ref": "AG",
+   "alt": "CC",
+   "cls": "other",
+   "hgvs_c": "5185_5186delinsGG",
+   "hgvs_p": "Leu1729Gly",
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43063878",
+   "ref": "ATA",
+   "alt": "TTT",
+   "cls": "other",
+   "hgvs_c": "5146_5148delinsAAA",
+   "hgvs_p": "Tyr1716Lys",
+   "parts": "['P/LP', 'other']"
+  },
+  {
+   "pos": "43063887",
+   "ref": "TA",
+   "alt": "CC",
+   "cls": "P/LP",
+   "hgvs_c": "5138_5139delinsGG",
+   "hgvs_p": "Val1713Gly",
+   "parts": "['B/LB', 'P/LP']"
+  },
+  {
+   "pos": "43067787",
+   "ref": "TGT",
+   "alt": "CGC",
+   "cls": "B/LB",
+   "hgvs_c": "4987-94_4987-92delinsGCG",
+   "hgvs_p": NaN,
+   "parts": "['B/LB', 'B/LB']"
+  },
+  {
+   "pos": "43070958",
+   "ref": "CA",
+   "alt": "TT",
+   "cls": "other",
+   "hgvs_c": "4955_4956delinsAA",
+   "hgvs_p": "Met1652Lys",
+   "parts": "['B/LB', 'other']"
+  },
+  {
+   "pos": "43071076",
+   "ref": "CT",
+   "alt": "TC",
+   "cls": "other",
+   "hgvs_c": "4837_4838delinsGA",
+   "hgvs_p": "Ser1613Asp",
+   "parts": "['other', 'B/LB']"
+  },
+  {
+   "pos": "43071077",
+   "ref": "TC",
+   "alt": "CG",
+   "cls": "other",
+   "hgvs_c": "4836_4837delinsCG",
+   "hgvs_p": "Gln1612_Ser1613delinsHisGly",
+   "parts": "['B/LB', 'other']"
+  },
+  {
+   "pos": "43071142",
+   "ref": "CC",
+   "alt": "TT",
+   "cls": "other",
+   "hgvs_c": "4771_4772delinsAA",
+   "hgvs_p": "Gly1591Asn",
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43074426",
+   "ref": "TC",
+   "alt": "AT",
+   "cls": "other",
+   "hgvs_c": "4579_4580delinsAT",
+   "hgvs_p": "Glu1527Met",
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43076614",
+   "ref": "GC",
+   "alt": "CT",
+   "cls": "other",
+   "hgvs_c": "4358-1_4358delinsAG",
+   "hgvs_p": NaN,
+   "parts": "['other', 'other']"
+  },
+  {
+   "pos": "43082453",
+   "ref": "AGA",
+   "alt": "GTC",
+   "cls": "other",
+   "hgvs_c": "4306_4308delinsGAC",
+   "hgvs_p": "Ser1436Asp",
+   "parts": "['B/LB', 'other', 'other']"
+  }
+ ],
+ "benign_snv": 3491,
+ "benign_snv_common_af>=0.01": 254,
+ "benign_snv_with_any_af": 927,
+ "benign_snv_by_consequence": [
+  [
+   "intron_variant",
+   2598
+  ],
+  [
+   "missense_variant",
+   487
+  ],
+  [
+   "5_prime_UTR_variant",
+   174
+  ],
+  [
+   "synonymous_variant",
+   102
+  ],
+  [
+   "non-coding_transcript_variant",
+   58
+  ],
+  [
+   "3_prime_UTR_variant",
+   45
+  ],
+  [
+   "none",
+   14
+  ],
+  [
+   "splice_acceptor_variant",
+   4
+  ]
+ ],
+ "same_codon_pairs_PLP_x_BLB": 640,
+ "same_codon_pairs_nonsense_focal": 471,
+ "same_codon_pairs_focal_codons": 395,
+ "PLP_truncating": 3425,
+ "frame_restoring_PLP_pairs_within_30bp": 17965
+}

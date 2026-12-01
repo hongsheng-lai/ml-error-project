@@ -82,7 +82,7 @@ def build_model(args):
 
 
 def scorer_list(org):
-    from alphagenome.models import variant_scorers
+    from alphagenome.models.v1 import variant_scorers
     names = [k for k, s in variant_scorers.RECOMMENDED_VARIANT_SCORERS.items()
              if org.to_proto() in variant_scorers.SUPPORTED_ORGANISMS[s.base_variant_scorer]]
     return names, [variant_scorers.RECOMMENDED_VARIANT_SCORERS[k] for k in names]

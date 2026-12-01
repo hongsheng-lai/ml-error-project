@@ -1,0 +1,8 @@
+{
+ "retrieved": "2026-11-22",
+ "client_version": "2.0.0",
+ "call": "dna_client.create(key).supported_conditions(organism=HOMO_SAPIENS)",
+ "model_version": "default (ALL_FOLDS)",
+ "n_conditions": 2799,
+ "n_rna_seq_observed": 306
+}

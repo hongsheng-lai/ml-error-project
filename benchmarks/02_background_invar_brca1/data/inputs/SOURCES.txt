@@ -1,0 +1,2 @@
+58972dbe3c2401b2e4856e6394d5272d4b10dfcb596754a7faf201f3f6704a67  focal_panel_bench01.tsv
+copied from benchmarks/01_indel_phase_brca1/gpn_star/data/panel_gpn_star.tsv (gitignored there); the 906 SNVs of benchmark 01 data/variants.tsv

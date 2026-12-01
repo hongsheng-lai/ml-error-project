@@ -1,23 +1,22 @@
 #!/usr/bin/env bash
-# Single entry point on a Slurm GPU cluster (defaults are for JHU Rockfish; override with the env vars below):  bash run/submit.sh
+# Single entry point on a Slurm GPU cluster (override the defaults with the env vars below):  bash run/submit.sh
 #   1) smoke job : 1 GPU, ~84 calls (one per family x condition x variant type), compiles all
 #                  JAX shapes, logs warm per-call timing (results/smoke/calls_log.tsv)
 #   2) main array: NSHARDS x 1 GPU, starts only if the smoke job succeeded (afterok)
-# Env overrides: PARTITION=ica100|a100  ACCOUNT=ssalzbe1_gpu  QOS=qos_gpu  NSHARDS=8  MAXPAR=4 (lab rule: at most 4 GPUs at a time)
+# Env overrides: PARTITION=ica100|a100  ACCOUNT=ssalzbe1_gpu  QOS=qos_gpu  NSHARDS=8  MAXPAR=4
 #                TIME=12:00:00  SMOKE_ONLY=1  NO_SMOKE=1  SMOKE_N=90
-#                MANIFEST=future_run/calls.tsv OUT=future_run/results   (the deferred 40 GPU-h part)
+#                MANIFEST=future_run/calls.tsv OUT=future_run/results
 #                EXTRA_ARGS="--edits tier1_run/edits.json --bsets tier1_run/benign_sets.json"  AFTER=<jobid[:jobid]> (start, or start the smoke job, after these end)
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT"
 PARTITION=${PARTITION:-ica100}; ACCOUNT=${ACCOUNT:-ssalzbe1_gpu}; QOS=${QOS:-qos_gpu}
 NSHARDS=${NSHARDS:-8}; MAXPAR=${MAXPAR:-4}; TIME=${TIME:-12:00:00}
 MANIFEST=${MANIFEST:-data/processed/manifest/calls.tsv}; OUT=${OUT:-results}
-ENV_DIR=${ENV_DIR:-$HOME/envs/alphagenome_brca1}
+ENV_DIR=${ENV_DIR:-$HOME/.conda/envs/alphagenome2}
 [ -x "$ENV_DIR/bin/python" ] || { echo "$ENV_DIR missing: run  bash run/env_setup.sh  first"; exit 1; }
 [ -f weights/alphagenome-all-folds/.done ] || { echo "weights missing: run  bash run/env_setup.sh  first"; exit 1; }
 [ -f "$MANIFEST" ] || { echo "manifest $MANIFEST not found"; exit 1; }
-# GPU partitions only allow qos_gpu*; with your default (ssalzbe1/normal) jobs pend forever
-# ("Job's QOS not permitted to use this partition"). Refuse to submit until the association exists.
+# Refuse to submit without a Slurm association for ACCOUNT/QOS (jobs would pend forever).
 if ! sacctmgr -nP show assoc user="$USER" account="$ACCOUNT" format=qos | tr ',' '\n' | grep -qx "$QOS"; then
   echo "ERROR: user $USER has no Slurm association account=$ACCOUNT with qos=$QOS."
   echo "       Current associations: $(sacctmgr -nP show assoc user=$USER format=account,qos | tr '\n' ' ')"

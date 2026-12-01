@@ -105,7 +105,7 @@ _bcons = _B.mc.astype(str).str.split(",").str[0].str.split("|").str[-1]
 _BI = pd.read_csv(f"{ROOT}/data/processed/variants/benign_indels.tsv", sep="\t").set_index("var_idx") \
     if os.path.exists(f"{ROOT}/data/processed/variants/benign_indels.tsv") else pd.DataFrame(columns=["mc"])
 BIND = np.sort([v for v in STORE[("baseline", "L1048576")][0] if v >= 200000])
-CATS_X = CATS + ["Benign indel"]   # CATS keeps the v1/v2 layout; Benign indels are reported separately
+CATS_X = CATS + ["Benign indel"]   # Benign indels are reported separately
 
 
 def category(v):

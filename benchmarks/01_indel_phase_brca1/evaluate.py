@@ -4,7 +4,7 @@
 Input: a TSV with columns call_id, score (one scalar per row of data/calls.tsv; rows you did not score may be
 missing). Any signed scalar works, e.g. a predicted expression log-fold change of BRCA1.
 
-  python evaluate.py --pred alphagenome/predictions_rna.tsv --normalize none   # reproduces the slide numbers
+  python evaluate.py --pred alphagenome1_local/predictions_rna.tsv --normalize none   # reproduces reference_metrics.json
   python evaluate.py --pred my_model.tsv                                       # scores divided by their MAD
 
 Reports, for every offset tau, the agreement of the prediction at offset tau with offset 0 (Spearman, sign

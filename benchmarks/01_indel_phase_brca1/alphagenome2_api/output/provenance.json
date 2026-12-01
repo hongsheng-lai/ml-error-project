@@ -1,0 +1,20 @@
+{
+ "model": "AlphaGenome 2",
+ "client_version": "2.0.0",
+ "model_version": "ALL_FOLDS (default)",
+ "date": "2026-11-23",
+ "condition": "UBERON:0008367",
+ "gene": "BRCA1",
+ "scorer": "GeneMaskLFCScorer(requested_output=RNA_SEQ, aggregation_type=DIFF_MEAN)",
+ "tracks": [
+  "UBERON:0008367_polyA plus RNA-seq-encode-paired-ended",
+  "UBERON:0008367_polyA plus RNA-seq-encode-single-ended",
+  "UBERON:0008367_total RNA-seq-encode-paired-ended",
+  "UBERON:0008367_total RNA-seq-encode-single-ended",
+  "UBERON:0008367_polyA plus RNA-seq-gtex-paired-ended"
+ ],
+ "n_calls": 19541,
+ "n_scored": 19541,
+ "n_failed": 0,
+ "n_missing_gene": 0
+}

@@ -1,0 +1,14 @@
+{
+ "model": "AlphaGenome 1 (hosted API)",
+ "client_version": "2.0.0",
+ "model_version": "default (all folds)",
+ "date": "2026-11-23",
+ "gene": "BRCA1",
+ "scorer": "RECOMMENDED_VARIANT_SCORERS['RNA_SEQ'] (GeneMaskLFCScorer)",
+ "n_tracks": 371,
+ "method": "composite variants: s(F|B) = score(B+F) - score(B)",
+ "n_calls": 17935,
+ "n_replicates": 150,
+ "n_scored": 18085,
+ "n_failed": 0
+}
