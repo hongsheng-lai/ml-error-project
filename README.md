@@ -1,36 +1,52 @@
 # ml-error-project
 
-Benchmarks for **errors of genomic sequence-to-function models that come from how the input is presented, not from
-biology**. Examples are the window offset, the strand, how a variant is written and which unrelated variants sit
-nearby. Each benchmark contains the inputs (any model can be run on them), per-model scores, an evaluation script,
-and the scripts that generated everything. Reported models: AlphaGenome 1, AlphaGenome 2 and (planned) Borzoi.
+Benchmarks for **context-shift errors of genomic sequence-to-function (S2F) models**—changes in variant effect predictions driven by how the input is presented rather than by biology (window offset, strand orientation, indel alignment, and neutral vs. interacting genetic backgrounds).
 
-**Note on GPN-Star:** code for GPN-Star is included (`gpn_star/` folders), but GPN-Star is not part of these benchmarks, because its model structure is drastically different (an alignment-based model that reads a few hundred base pairs, not a sequence-to-function model).
+All evaluations operate directly on **unnormalized raw track-averaged RNA-seq scores** (no MAD normalization) using two standardized metrics:
+1. **Per-call / per-pair relative score change (%):** $|s_{\text{shifted}} - s_0| / |s_0| \times 100$ (summarized by median and IQR; `NaN` when $s_0 = 0$)
+2. **Spearman rank correlation ($\rho$):** rank stability between baseline $s_0$ and shifted scores
 
-| # | benchmark | question | models |
+Reported models use the hosted APIs exclusively: **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium `UBERON:0008367` RNA-seq tracks). Local-weight AlphaGenome 1 runs and legacy MAD-normalized files have been removed.
+
+## Repository Overview
+
+| Component | Path | Scope | Models |
 |---|---|---|---|
-| 01 | [`indel_phase_brca1`](benchmarks/01_indel_phase_brca1) | Does a variant's predicted effect depend on the window offset, strand or indel alignment, and does that depend on the indel's length change? 1,992 ClinVar BRCA1 variants, 19,541 inputs | AlphaGenome 1 and 2 |
-| 02 | [`background_invar_brca1`](benchmarks/02_background_invar_brca1) | Does a variant's predicted effect move when benign variants are written into its background? 1,497 focal variants, 13,174 pairs | AlphaGenome 1 and 2 |
+| **Benchmark 01** | [`benchmarks/01_indel_phase_brca1`](benchmarks/01_indel_phase_brca1) | Input-representation shifts (window offset `+1..+129 bp`, `+100 kb`, reverse complement, indel alignment) across 1,992 ClinVar BRCA1 variants (19,541 calls) + 1-Mb base-pair tracks (`bp_tracks_5variants/`) | AlphaGenome 1 API & 2 API |
+| **Benchmark 02** | [`benchmarks/02_background_invar_brca1`](benchmarks/02_background_invar_brca1) | Background invariance vs. epistasis across 6 tiers (`N1`–`N3`, `P1`–`P2`, `L1`; 1,497 focal BRCA1 SNVs, 13,174 pairs) + 1-Mb base-pair tracks (`bp_tracks_6pairs/`) | AlphaGenome 1 API & 2 API |
+| **Per-Variant CQR** | [`cqr/`](cqr) | Residualized Mondrian conformalized quantile regression (`--mode variant`): one calibrated 90% simultaneous prediction interval per variant in raw score units + instability flag | AlphaGenome 1 API & 2 API |
+| **Shared Clients** | [`models/`](models) | Cached hosted API clients (`alphagenome1/client.py`, `alphagenome2/client.py`), condition panels, and GENCODE v46 reference | — |
+| **Pilot Study** | [`pilot_study/`](pilot_study) | Self-contained 12-variant BRCA1 sanity study comparing AlphaGenome splicing quantiles and AVI scores against ClinVar classes | — |
 
-[`cqr/`](cqr) puts conformalized quantile regression intervals on benchmark 01 scores: a calibrated 90% range for a
-variant's score under a given context shift.
+## Environments & Credentials
 
-Environments: `conda env create -f environment/alphagenome2.yml` (all AlphaGenome arms and CQR) and
-`environment/gpnstar.yml` (the `gpn_star/` folders).
-The AlphaGenome API key is read from `ALPHAGENOME_API_KEY` in `.env`.
-
-Quick start:
 ```bash
-cd benchmarks/01_indel_phase_brca1
-python evaluate.py --pred alphagenome1_local/predictions_rna.tsv --normalize none   # AlphaGenome reference numbers
-python benchmark_inputs.py --length 131072 --head 3                                # REF/ALT inputs for your model
+conda env create -f environment/alphagenome2.yml   # AlphaGenome 1/2 hosted APIs, raw evaluation, and CQR
 ```
 
-## Pilot study
+Place your hosted API key in `<repo>/.env` (or `~/.env`):
+```
+ALPHAGENOME_API_KEY=...
+```
 
-[`pilot_study/`](pilot_study) is a separate, self-contained study, not a benchmark: 12 BRCA1 variants
-scored two ways — AlphaGenome's splicing quantile (`splice_max_q`) and DeepMind's AVI score
-(`avi_phred`) — and tested against their ClinVar classification. The variant panel, class coding,
-primary score and test direction were fixed in advance and are not revised. This is to verify that a sequence-to-function model can at least recover meaningful variant effect classes.
+## Quick Start
 
-- [`pilot_study/README.md`](pilot_study) — the write-up, and how to regenerate `results/`
+```bash
+conda activate alphagenome2
+
+# Benchmark 01: MAD-free raw evaluation (AG1 API & AG2 API)
+cd benchmarks/01_indel_phase_brca1
+python evaluate_raw.py --model alphagenome1_api
+python evaluate_raw.py --model alphagenome2_api
+python benchmark_inputs.py --length 131072 --head 3          # model-agnostic REF/ALT inputs
+
+# Benchmark 02: MAD-free raw evaluation across all 6 tiers
+cd ../02_background_invar_brca1
+python evaluate_raw.py --model alphagenome1_api
+python evaluate_raw.py --model alphagenome2_api
+
+# Per-variant CQR (90% simultaneous prediction intervals in raw score units)
+cd ../../cqr
+python run.py --pred alphagenome1_api_raw --mode variant
+python run.py --pred alphagenome2_api_raw --mode variant
+```

@@ -1,36 +1,44 @@
-# Benchmark 02: background invariance vs. epistasis (BRCA1)
+# Benchmark 02: Background Invariance vs. Epistasis (BRCA1)
 
-A variant's predicted effect should not move when unrelated benign variants are written into its genetic background,
-and should move when the background truly interacts with it. This benchmark scores 1,497 focal BRCA1 SNVs in 13,174
-focal–background pairs and measures the movement eps(F | B) = s(F | B) − s(F | 0). Negative controls are ClinVar
-Benign / Likely benign SNVs (one at a time at distances from 2 bp to 135 kb; 1, 3 or 10 within 255 bp; and real
-common 1000 Genomes haplotypes), where eps should be 0. Positive controls are interactions fixed by sequence logic: a
-benign SNV in the same codon that gains or removes a stop, and masking of a pathogenic stop by a second stop in cis.
-All backgrounds are SNVs, so no input changes length and benchmark 01's window-phase artefact cannot enter. The
-dataset and the analysis (`scripts/03_analyze.py`) were fixed before any score was seen.
+A variant's predicted effect should remain invariant when unrelated benign variants sit in its genetic background, and should shift when a background variant mechanistically interacts with it. This benchmark evaluates **1,497 focal BRCA1 SNVs** across **13,174 focal–background pairs** (17,935 calls + 150 determinism replicates) organized into **6 tiers**:
 
-**Models:** AlphaGenome 1 (hosted API, `alphagenome1_api/`) and AlphaGenome 2 (hosted API, `alphagenome2_api/`).
-The API cannot edit the context, so a background is sent as a composite variant, s(F | B) = score(B+F) − score(B);
-`api_check_ag1/` validates this method.
+| Tier | Role | Structure | Pairs |
+|---|---|---|---:|
+| **N1** | Null control | Single benign background SNV across 7 distance bands (`b1`–`b7`, 2 bp–135 kb) | 6,066 |
+| **N2** | Null control | Common phased 1000 Genomes BRCA1 haplotypes (`hap1`–`hap3`) | 2,718 |
+| **N3** | Null control | Multi-variant benign dose (`dose1`, `dose3`, `dose10`) within 255 bp | 2,575 |
+| **P1** | Positive control | Same-codon cis-MNV (`stop_lost`, `stop_kept`, `aa_changed`, `aa_unchanged`, `stop_gained`) | 625 |
+| **P2** | Positive control | Second premature stop codon (`second_stop_near`, `second_stop_far`) | 1,084 |
+| **L1** | Descriptive | ClinVar-observed adjacent clinical MNVs split into symmetric `(focal, bg)` pairs | 106 |
 
-**Note on GPN-Star:** code for GPN-Star is included in `gpn_star/`, but GPN-Star is not part of this benchmark, because its model structure is drastically different (an alignment-based model that reads a few hundred base pairs, not a sequence-to-function model).
+**Models:** Hosted **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium tracks). Because the hosted APIs score ALT against GRCh38, length-preserving SNV backgrounds are sent as composite variants using the exact identity $s(F \mid B) = \text{score}(B + F) - \text{score}(B)$. All metrics are computed in unnormalized raw score units by `evaluate_raw.py` (no MAD normalization).
+
+## Directory Layout
+
+- `data/` — `focal.tsv`, `backgrounds.tsv`, `pairs.tsv`, `calls.tsv`, `processed/clinvar_brca1.tsv`, `inputs/` (and gitignored `raw/` ClinVar + 1000G downloads)
+- `scripts/` — `01_survey_clinvar.py`, `02_build_dataset.py`
+- `results/` — dataset build metadata (`clinvar_survey.json`, `dataset_summary.json`)
+- `evaluate_raw.py` — MAD-free evaluator writing `raw_scores_*`, `per_pair_rel_change_*`, `tier_metrics_raw_*`, and `metrics_raw_*.json`
+- `alphagenome1_api/` & `alphagenome2_api/` — `run.py`, `step01_score.sh`, `output/` (raw tracks + raw metrics), `figures/` (gitignored)
+- `bp_tracks_6pairs/` — full 1-Mb window base-pair RNA-seq coverage tracks cropped to the BRCA1 MANE span (`chr17:43044294–43125364`, 81,070 bp) for 6 representative pairs (one per tier: `p01948`, `p08805`, `p08202`, `p11379`, `p12080`, `p13078`)
 
 ## Reproduce
 
 ```bash
 conda activate alphagenome2                       # environment/alphagenome2.yml; API key in <repo>/.env
 
-# 1. dataset (needs data/raw/: ClinVar GRCh38 clinvar_20261004.vcf.gz, variant_summary_2026-10.txt.gz and
-#    variation_allele.txt.gz; the BRCA1 region chr17:43,044,295-43,125,483 of the 1000 Genomes high-coverage
-#    phased chr17 panel as data/raw/1kgp/brca1_1kgp_phased.vcf.gz)
+# 1. Build dataset (requires data/raw/ ClinVar 2026-10-04 + phased 1000G chr17 BRCA1 VCF)
 python scripts/01_survey_clinvar.py
-python scripts/02_build_dataset.py                # -> data/{focal,backgrounds,pairs,calls}.tsv
-python alphagenome1_local/build_manifest.py       # -> alphagenome1_local/output/manifest.tsv (windows for every arm)
+python scripts/02_build_dataset.py
 
-# 2. scoring + analysis (Slurm; each job scores through the API, normalises and writes results/metrics_<model>.json)
+# 2. Score raw tracks via hosted APIs (Slurm, cached & resumable)
 cd alphagenome1_api && sbatch step01_score.sh && cd ..
 cd alphagenome2_api && sbatch step01_score.sh && cd ..
-```
 
-`alphagenome1_local/` scores the same calls with local AlphaGenome 1 weights (`sbatch step01_score.sh`, needs
-`AG_CHECKPOINT` and `AG_ANNOTATION`).
+# 3. Compute MAD-free raw metrics across all 6 tiers (13,174 pairs)
+python evaluate_raw.py --model alphagenome1_api
+python evaluate_raw.py --model alphagenome2_api
+
+# 4. Fetch 1-Mb base-pair coverage tracks for the 6 representative pairs
+cd bp_tracks_6pairs && python fetch_bp_tracks.py && cd ..
+```

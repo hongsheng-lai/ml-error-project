@@ -1,0 +1,115 @@
+subgroup	condition	shift_family	n	n_nonzero_s0	spearman	median_rel_change_pct	p25_rel_change_pct	p75_rel_change_pct	iqr_rel_change_pct	sign_agree
+Frameshift indel, 1 bp	offset1	window_offset	428	428	-0.4049	177.81	95.38	326.81	231.43	0.4042
+Frameshift indel, 1 bp	offset4	window_offset	98	98	0.4092	108.62	60.41	221.27	160.86	0.6633
+Frameshift indel, 1 bp	offset16	window_offset	98	98	0.7359	70.44	27.65	182.17	154.52	0.7245
+Frameshift indel, 1 bp	offset37	window_offset	428	428	-0.3253	166.33	91.99	263.49	171.5	0.4252
+Frameshift indel, 1 bp	offset64	window_offset	428	428	0.7739	72.17	38.95	165.68	126.73	0.785
+Frameshift indel, 1 bp	offset128	window_offset	428	428	0.9978	5.55	2.29	15.89	13.6	0.9883
+Frameshift indel, 1 bp	offset129	window_offset	98	98	-0.4585	192.56	102.25	363.03	260.79	0.3776
+Frameshift indel, 1 bp	offset100000	large_offset	428	428	0.7255	77.99	35.45	170.12	134.68	0.7944
+Frameshift indel, 1 bp	rc	reverse_complement	428	428	0.1533	139.36	72.31	234.55	162.23	0.5794
+Frameshift indel, 1 bp	right_plus	indel_alignment	236	236	-0.3076	175.77	92.21	331.61	239.41	0.3941
+Frameshift indel, 1 bp	right_rc	indel_alignment	236	236	-0.2091	154.4	87.39	318.57	231.18	0.4492
+Benign indel, 1 bp	offset1	window_offset	114	114	-0.2326	164.52	77.28	302.42	225.14	0.4649
+Benign indel, 1 bp	offset4	window_offset	114	114	0.296	124.27	66.84	291.13	224.29	0.5614
+Benign indel, 1 bp	offset16	window_offset	114	114	0.6765	72.14	35.82	156.57	120.75	0.7105
+Benign indel, 1 bp	offset37	window_offset	114	114	-0.35	175.71	109.05	306.2	197.15	0.3333
+Benign indel, 1 bp	offset64	window_offset	114	114	0.7033	89.37	41.42	175.91	134.5	0.7281
+Benign indel, 1 bp	offset128	window_offset	114	114	0.9973	7.06	3.15	12.42	9.27	0.9737
+Benign indel, 1 bp	offset129	window_offset	114	114	-0.2277	165.58	76.76	295.56	218.8	0.4561
+Benign indel, 1 bp	rc	reverse_complement	114	114	0.1056	121.54	65.93	233.53	167.6	0.5965
+Benign indel, 1 bp	right_plus	indel_alignment	88	88	-0.0772	144.89	87.63	236.48	148.85	0.4773
+Benign indel, 1 bp	right_rc	indel_alignment	88	88	0.0875	124.37	57.51	281.13	223.63	0.5568
+Frameshift indel	offset1	window_offset	693	693	0.0312	142.01	72.34	279.93	207.58	0.5094
+Frameshift indel	offset4	window_offset	161	161	0.1104	134.23	67.58	273.46	205.88	0.559
+Frameshift indel	offset16	window_offset	161	161	0.5259	86.74	33.88	208.72	174.84	0.6646
+Frameshift indel	offset37	window_offset	693	693	-0.2223	157.27	88.52	274.82	186.3	0.4444
+Frameshift indel	offset64	window_offset	693	693	0.6912	77.64	39.49	166.73	127.23	0.7403
+Frameshift indel	offset128	window_offset	693	693	0.9983	5.16	2.01	13.58	11.57	0.9899
+Frameshift indel	offset129	window_offset	161	161	-0.0021	169.4	72.2	349.83	277.63	0.4783
+Frameshift indel	offset100000	large_offset	693	693	0.5872	85.37	37.79	176.72	138.93	0.7403
+Frameshift indel	rc	reverse_complement	693	693	0.1266	142.77	68.57	275.65	207.08	0.5527
+Frameshift indel	right_plus	indel_alignment	418	418	-0.0477	149.61	74.94	289.83	214.88	0.4593
+Frameshift indel	right_rc	indel_alignment	418	418	-0.0176	146.16	80.05	314.94	234.89	0.488
+In-frame Pathogenic indel	offset1	window_offset	15	15	0.575	178.55	47.71	234.02	186.31	0.6667
+In-frame Pathogenic indel	offset4	window_offset	14	14	-0.244	145.7	60.99	371.66	310.67	0.4286
+In-frame Pathogenic indel	offset16	window_offset	14	14	0.2923	111.72	49.38	191.96	142.59	0.6429
+In-frame Pathogenic indel	offset37	window_offset	15	15	0.0893	139.38	86.55	227.42	140.87	0.5333
+In-frame Pathogenic indel	offset64	window_offset	15	15	0.7321	123.72	30.31	197.89	167.58	0.6667
+In-frame Pathogenic indel	offset128	window_offset	15	15	0.9821	10.17	4.27	21.7	17.43	1.0
+In-frame Pathogenic indel	offset129	window_offset	14	14	0.6088	189.01	57.89	252.7	194.81	0.6429
+In-frame Pathogenic indel	offset100000	large_offset	15	15	0.6179	113.4	40.77	243.68	202.91	0.7333
+In-frame Pathogenic indel	rc	reverse_complement	15	15	-0.0071	219.67	111.11	268.95	157.84	0.4667
+In-frame Pathogenic indel	right_plus	indel_alignment	7	7	0.8571	59.1	39.12	119.93	80.82	0.8571
+In-frame Pathogenic indel	right_rc	indel_alignment	7	7	0.3571	145.66	108.5	308.27	199.77	0.4286
+Benign indel	offset1	window_offset	241	241	0.1688	113.27	57.45	233.23	175.78	0.5809
+Benign indel	offset4	window_offset	241	241	0.0853	133.6	69.52	260.53	191.01	0.4606
+Benign indel	offset16	window_offset	241	241	0.5487	82.02	37.45	165.33	127.89	0.6971
+Benign indel	offset37	window_offset	241	241	-0.2105	157.93	94.19	265.64	171.45	0.4108
+Benign indel	offset64	window_offset	241	241	0.625	78.41	37.5	160.87	123.37	0.7178
+Benign indel	offset128	window_offset	241	241	0.9984	6.51	2.81	13.17	10.36	0.9793
+Benign indel	offset129	window_offset	241	241	0.1729	116.25	60.3	248.59	188.29	0.5768
+Benign indel	rc	reverse_complement	241	241	0.0751	136.01	72.49	278.49	206.0	0.5228
+Benign indel	right_plus	indel_alignment	190	190	0.0587	126.87	66.63	227.64	161.01	0.5
+Benign indel	right_rc	indel_alignment	190	190	0.0089	134.75	58.62	276.91	218.29	0.5316
+Pathogenic splice SNV	offset1	window_offset	113	113	0.9872	9.57	4.77	15.4	10.63	0.9823
+Pathogenic splice SNV	offset4	window_offset	113	113	0.991	9.19	4.35	16.25	11.9	0.9912
+Pathogenic splice SNV	offset16	window_offset	113	113	0.9894	9.5	3.89	17.55	13.66	0.9646
+Pathogenic splice SNV	offset28	window_offset	113	113	0.9827	10.55	4.94	18.72	13.78	0.9646
+Pathogenic splice SNV	offset37	window_offset	113	113	0.972	13.61	5.54	28.55	23.01	0.9646
+Pathogenic splice SNV	offset51	window_offset	113	113	0.974	10.08	5.28	21.54	16.26	0.9646
+Pathogenic splice SNV	offset64	window_offset	113	113	0.9839	9.91	4.43	20.65	16.22	0.9558
+Pathogenic splice SNV	offset75	window_offset	113	113	0.9709	15.77	7.38	35.51	28.14	0.9558
+Pathogenic splice SNV	offset97	window_offset	113	113	0.9702	15.97	6.5	27.52	21.02	0.9735
+Pathogenic splice SNV	offset128	window_offset	113	113	0.9937	5.5	3.0	11.06	8.06	0.9912
+Pathogenic splice SNV	offset129	window_offset	113	113	0.9851	9.11	4.02	21.68	17.67	0.9823
+Pathogenic splice SNV	offset100000	large_offset	113	113	0.9812	10.64	4.65	21.44	16.78	0.9558
+Pathogenic splice SNV	rc	reverse_complement	113	113	0.9374	17.24	9.75	34.44	24.69	0.9558
+Pathogenic nonsense SNV	offset1	window_offset	546	546	0.8881	37.86	15.15	83.95	68.8	0.8901
+Pathogenic nonsense SNV	offset4	window_offset	141	141	0.9148	34.86	16.64	82.78	66.14	0.9078
+Pathogenic nonsense SNV	offset16	window_offset	141	141	0.9106	36.06	16.25	82.76	66.51	0.9149
+Pathogenic nonsense SNV	offset37	window_offset	546	546	0.8507	46.05	18.59	98.71	80.12	0.881
+Pathogenic nonsense SNV	offset64	window_offset	546	546	0.8801	36.13	14.91	83.83	68.92	0.8864
+Pathogenic nonsense SNV	offset128	window_offset	546	546	0.9041	32.07	12.5	73.49	60.99	0.8974
+Pathogenic nonsense SNV	offset129	window_offset	141	141	0.9303	33.56	14.0	72.81	58.81	0.9149
+Pathogenic nonsense SNV	offset100000	large_offset	546	546	0.8604	35.24	14.7	81.53	66.83	0.8901
+Pathogenic nonsense SNV	rc	reverse_complement	546	546	0.8446	43.9	18.95	96.56	77.61	0.8919
+Pathogenic missense SNV	offset1	window_offset	75	75	0.9379	33.94	10.82	77.14	66.32	0.92
+Pathogenic missense SNV	offset4	window_offset	75	75	0.9437	29.57	14.58	80.39	65.81	0.8533
+Pathogenic missense SNV	offset16	window_offset	75	75	0.9694	26.2	14.32	59.09	44.77	0.8933
+Pathogenic missense SNV	offset28	window_offset	72	72	0.9515	32.72	11.76	83.85	72.09	0.875
+Pathogenic missense SNV	offset37	window_offset	75	75	0.9245	34.11	14.58	89.83	75.25	0.8667
+Pathogenic missense SNV	offset51	window_offset	72	72	0.9465	32.04	15.82	84.01	68.2	0.8472
+Pathogenic missense SNV	offset64	window_offset	75	75	0.9461	28.27	15.4	96.17	80.77	0.88
+Pathogenic missense SNV	offset75	window_offset	72	72	0.9358	34.06	13.92	74.93	61.01	0.875
+Pathogenic missense SNV	offset97	window_offset	72	72	0.9468	40.06	19.29	90.44	71.14	0.8611
+Pathogenic missense SNV	offset128	window_offset	75	75	0.9666	29.99	13.85	72.37	58.51	0.8933
+Pathogenic missense SNV	offset129	window_offset	75	75	0.9446	26.67	10.43	78.28	67.85	0.8667
+Pathogenic missense SNV	offset100000	large_offset	75	75	0.9499	27.82	9.02	80.32	71.31	0.8667
+Pathogenic missense SNV	rc	reverse_complement	75	75	0.9311	30.07	10.51	78.89	68.38	0.88
+Pathogenic SNV	offset1	window_offset	763	763	0.9392	30.44	10.49	72.53	62.05	0.9096
+Pathogenic SNV	offset4	window_offset	358	358	0.9761	20.45	8.87	52.44	43.56	0.9274
+Pathogenic SNV	offset16	window_offset	358	358	0.9729	19.65	7.5	55.63	48.13	0.9302
+Pathogenic SNV	offset28	window_offset	214	214	0.9775	14.02	5.86	35.53	29.67	0.9252
+Pathogenic SNV	offset37	window_offset	763	763	0.905	35.2	13.88	85.74	71.86	0.8925
+Pathogenic SNV	offset51	window_offset	214	214	0.9728	17.58	6.86	42.53	35.68	0.9159
+Pathogenic SNV	offset64	window_offset	763	763	0.9289	29.11	11.03	72.42	61.39	0.8991
+Pathogenic SNV	offset75	window_offset	214	214	0.9771	20.6	8.92	51.6	42.68	0.9299
+Pathogenic SNV	offset97	window_offset	214	214	0.9754	20.51	8.39	49.28	40.88	0.9346
+Pathogenic SNV	offset128	window_offset	763	763	0.9505	24.2	8.31	64.45	56.14	0.9148
+Pathogenic SNV	offset129	window_offset	358	358	0.9786	21.3	7.34	52.0	44.67	0.9302
+Pathogenic SNV	offset100000	large_offset	763	763	0.9133	28.15	10.88	72.55	61.67	0.8978
+Pathogenic SNV	rc	reverse_complement	763	763	0.9147	34.39	15.39	85.78	70.39	0.903
+Benign SNV/MNV	offset1	window_offset	162	162	0.5897	78.14	39.45	202.37	162.92	0.642
+Benign SNV/MNV	offset4	window_offset	162	162	0.6393	85.79	31.5	207.7	176.2	0.716
+Benign SNV/MNV	offset16	window_offset	162	162	0.5968	96.78	33.45	232.85	199.4	0.679
+Benign SNV/MNV	offset28	window_offset	150	150	0.522	124.29	50.87	256.62	205.75	0.5933
+Benign SNV/MNV	offset37	window_offset	162	162	0.6056	91.64	39.51	239.53	200.03	0.6852
+Benign SNV/MNV	offset51	window_offset	150	150	0.5645	109.21	46.15	253.66	207.51	0.6667
+Benign SNV/MNV	offset64	window_offset	162	162	0.6553	92.49	41.26	229.2	187.95	0.7099
+Benign SNV/MNV	offset75	window_offset	150	150	0.5946	96.9	41.13	205.78	164.66	0.68
+Benign SNV/MNV	offset97	window_offset	150	150	0.5725	88.66	47.17	213.48	166.32	0.6333
+Benign SNV/MNV	offset128	window_offset	162	162	0.5962	97.35	24.88	213.32	188.43	0.6605
+Benign SNV/MNV	offset129	window_offset	162	162	0.6681	86.14	30.07	219.41	189.34	0.6975
+Benign SNV/MNV	offset100000	large_offset	150	150	0.5858	98.58	44.68	239.56	194.87	0.68
+Benign SNV/MNV	rc	reverse_complement	162	162	0.5357	110.99	58.7	215.63	156.93	0.6173

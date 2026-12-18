@@ -95,33 +95,39 @@ def evaluate_variant(T: pd.DataFrame, lo: str, hi: str) -> dict:
 
 
 def one_seed_variant(V, X, a, seed):
-    """One interval per variant that must contain the scores of ALL its panel shifts (simultaneous coverage).
+    """One interval per variant that must contain s0 and ALL panel shifts (simultaneous coverage, residualized).
 
-    q_lo is a quantile model of min_k y_k and q_hi of max_k y_k (variant features only, no shift features);
-    conformity score per calibration variant E_v = max(q_lo - min_k y_k, max_k y_k - q_hi); Mondrian per group.
-    Calibration units are variants, so they are exchangeable (calls of one variant are not).
+    Targets are the shift residuals relative to s0: dmin = min(s0, min_k y_k) - s0 <= 0 and
+    dmax = max(s0, max_k y_k) - s0 >= 0. Predicting residuals eliminates tree leaf saturation on extreme tail
+    variants and works directly in raw model score units (no MAD required).
+    Conformity score per calibration variant E_v = max(dq_lo - dmin, dmax - dq_hi); Mondrian per group.
     """
     split = C.block_split(V, a.block_bp, seed=seed)
     tr, ca, te = (split == "train").to_numpy(), (split == "calib").to_numpy(), (split == "test").to_numpy()
-    g, ymin, ymax, s0 = V.group.to_numpy(), V.ymin.to_numpy(), V.ymax.to_numpy(), V.s0.to_numpy()
+    g, dmin, dmax, s0 = V.group.to_numpy(), V.dmin.to_numpy(), V.dmax.to_numpy(), V.s0.to_numpy()
 
-    mlo = C.fit_quantile(X[tr], ymin[tr], a.alpha / 2, seed=seed)
-    mhi = C.fit_quantile(X[tr], ymax[tr], 1 - a.alpha / 2, seed=seed)
-    E = np.maximum(mlo.predict(X[ca]) - ymin[ca], ymax[ca] - mhi.predict(X[ca]))
+    mlo = C.fit_quantile(X[tr], dmin[tr], a.alpha / 2, seed=seed)
+    mhi = C.fit_quantile(X[tr], dmax[tr], 1 - a.alpha / 2, seed=seed)
+    dlo_c = np.minimum(mlo.predict(X[ca]), 0.0)
+    dhi_c = np.maximum(mhi.predict(X[ca]), 0.0)
+    E = np.maximum(dlo_c - dmin[ca], dmax[ca] - dhi_c)
     Q = C.mondrian_offsets(E, g[ca], a.alpha)
-    Eabs = np.maximum(s0[ca] - ymin[ca], ymax[ca] - s0[ca])          # constant-width baseline: s0 +/- Q
+    Eabs = np.maximum(-dmin[ca], dmax[ca])                            # constant-width baseline: s0 +/- Q
     Qabs = C.mondrian_offsets(Eabs, g[ca], a.alpha)
 
     T = V[te].copy()
     q_t = np.array([Q.get(x, np.inf) for x in T.group])
-    T["q_lo"], T["q_hi"] = mlo.predict(X[te]), mhi.predict(X[te])
-    T["lo"], T["hi"] = T.q_lo - q_t, T.q_hi + q_t
+    T["dq_lo"] = np.minimum(mlo.predict(X[te]), 0.0)
+    T["dq_hi"] = np.maximum(mhi.predict(X[te]), 0.0)
+    T["q_lo"], T["q_hi"] = T.s0 + T.dq_lo, T.s0 + T.dq_hi
+    T["lo"] = np.minimum(T.s0, T.q_lo - q_t)
+    T["hi"] = np.maximum(T.s0, T.q_hi + q_t)
     qa = np.array([Qabs.get(x, np.inf) for x in T.group])
     T["lo_const"], T["hi_const"] = T.s0 - qa, T.s0 + qa
 
     t, d, auc = C.threshold_from_labels(s0[tr], V.label.to_numpy()[tr])
     T["unstable"] = (T.lo <= t) & (T.hi >= t)
-    T["flipped"] = (np.minimum(T.ymin, T.s0) < t) & (np.maximum(T.ymax, T.s0) > t)   # some shift crosses t
+    T["flipped"] = (T.ymin < t) & (T.ymax > t)                        # s0 is already inside [ymin, ymax]
 
     m = {"seed": seed, "threshold": t, "pathogenic_below": d < 0, "train_auroc_s0": auc,
          "n_train": int(tr.sum()), "n_calib": int(ca.sum()), "n_test": int(te.sum())}
@@ -200,20 +206,21 @@ def main_variant(S, a, out):
     R = pd.DataFrame(rows)
     R.to_csv(os.path.join(out, "per_seed.tsv"), sep="\t", index=False)
     num = R.select_dtypes("number").drop(columns="seed")
-    summ = dict(pred=a.pred, mode="variant", panel=D.PANEL, panel_indel=D.PANEL_INDEL, alpha=a.alpha,
+    summ = dict(pred=a.pred, mode="variant", residualized=True, panel=D.PANEL, panel_indel=D.PANEL_INDEL,
+                features=list(D.design_variant(V.head(1)).columns), alpha=a.alpha,
                 target_coverage=1 - a.alpha, block_bp=a.block_bp, seeds=a.seeds,
-                mean=num.mean().round(4).to_dict(), sd=num.std().round(4).to_dict())
+                mean=num.mean().round(6).to_dict(), sd=num.std().round(6).to_dict())
     json.dump(summ, open(os.path.join(out, "metrics.json"), "w"), indent=1)
     mu, sd = summ["mean"], summ["sd"]
-    print(f"\ntarget: ALL panel shifts inside, {1 - a.alpha:.2f}; mean (sd) over {a.seeds} region-blocked splits")
-    print(f"{'':22s}{'CQR cov':>14s}{'CQR width':>11s}{'const cov':>14s}{'const width':>12s}{'unstable':>10s}{'flipped':>9s}")
+    print(f"\ntarget: s0 + ALL panel shifts inside, {1 - a.alpha:.2f}; mean (sd) over {a.seeds} region-blocked splits")
+    print(f"{'':22s}{'CQR cov':>14s}{'CQR width':>12s}{'const cov':>14s}{'const width':>12s}{'unstable':>10s}{'flipped':>9s}")
     for k in [""] + sorted({k.split("coverage")[1] for k in mu if k.startswith("cqr_coverage[")}):
         c, w, cc, cw = f"cqr_coverage{k}", f"cqr_median_width{k}", f"const_coverage{k}", f"const_median_width{k}"
         u = mu.get(f"frac_unstable{k}", mu["frac_unstable_variants"])
         f = mu.get(f"frac_flipped{k}", mu["frac_flipped_variants"])
-        print(f"{(k or 'all'):22s}{mu[c]:8.3f} ({sd[c]:.3f}){mu[w]:11.3f}{mu[cc]:8.3f} ({sd[cc]:.3f}){mu[cw]:12.3f}"
+        print(f"{(k or 'all'):22s}{mu[c]:8.3f} ({sd[c]:.3f}){mu[w]:12.5f}{mu[cc]:8.3f} ({sd[cc]:.3f}){mu[cw]:12.5f}"
               f"{u:10.3f}{f:9.3f}")
-    print(f"\nthreshold t = {mu['threshold']:.3f} (train AUROC {mu['train_auroc_s0']:.3f}); real flips flagged "
+    print(f"\nthreshold t = {mu['threshold']:.5f} (train AUROC {mu['train_auroc_s0']:.3f}); real flips flagged "
           f"{mu['flip_recall']:.3f}, precision {mu['flip_precision']:.3f}\n-> {out}/metrics.json")
 
 

@@ -6,8 +6,8 @@ see at the default input, where could the score land under a shift that should n
 
 Benchmark 01 shifts (data/calls.tsv `condition`): window offsets, reverse complement, right-aligned indels.
 """
-from __future__ import annotations
 
+from __future__ import annotations
 import os
 import numpy as np
 import pandas as pd
@@ -20,6 +20,9 @@ PREDICTIONS = {
     "alphagenome1_local": os.path.join(B01, "alphagenome1_local", "predictions_rna.tsv"),
     "alphagenome1_api": os.path.join(B01, "alphagenome1_api", "results", "predictions_rna_api.tsv"),
     "alphagenome2_api": os.path.join(B01, "alphagenome2_api", "output", "predictions_rna_alphagenome2.tsv"),
+    "alphagenome1_local_raw": os.path.join(B01, "alphagenome1_local", "raw_scores_alphagenome1_local.tsv"),
+    "alphagenome1_api_raw": os.path.join(B01, "alphagenome1_api", "results", "raw_scores_alphagenome1_api.tsv"),
+    "alphagenome2_api_raw": os.path.join(B01, "alphagenome2_api", "output", "raw_scores_alphagenome2_api.tsv"),
 }
 
 # Consequences kept as their own feature level; the rest are pooled into "other".
@@ -95,24 +98,32 @@ def design(S: pd.DataFrame) -> pd.DataFrame:
     return X
 
 
-# ---- variant mode: one row per variant over a FIXED shift panel ----------------------------------------------
+# ---- variant mode (v1): one row per variant over a FIXED shift panel (including baseline offset0) -----------
 # Every variant: window phase (+1, +37, +64, +128) and strand. Indels whose description is ambiguous (left- and
 # right-aligned forms differ) also carry the right-aligned forms; for the others there is nothing to realign.
 PANEL = ["offset1", "offset37", "offset64", "offset128", "rc"]
 PANEL_INDEL = ["right_plus", "right_rc"]
-VAR_FEATURES = ["s0", "len_change", "abs_len_change", "frame"]
+VAR_FEATURES = ["s0", "abs_s0", "len_change", "abs_len_change", "is_frameshift", "is_right_alignable"]
 
 
 def variant_table(S: pd.DataFrame) -> pd.DataFrame:
-    """Collapse the call table to one row per variant: ymin / ymax over its panel shifts."""
+    """Collapse the call table to one row per variant: residualized envelope (dmin, dmax) including offset0."""
     P = S[S.condition.isin(PANEL + PANEL_INDEL)]
     have = P.groupby("var_idx").condition.agg(set)
     full = have.index[[set(PANEL) <= c for c in have]]          # every variant must have the core panel
     P = P[P.var_idx.isin(full)]
     first = P.groupby("var_idx").first()
-    V = first[["pos", "s0", "len_change", "abs_len_change", "frame", "consequence", "group", "label"]].copy()
+    V = first[["pos", "s0", "len_change", "abs_len_change", "consequence", "group", "label"]].copy()
+    V["abs_s0"] = V["s0"].abs()
+    V["is_frameshift"] = (V["len_change"] % 3 != 0).astype(float)
+    V["is_right_alignable"] = have.reindex(V.index).map(lambda c: float("right_plus" in c))
     g = P.groupby("var_idx").y
-    V["ymin"], V["ymax"], V["n_shifts"] = g.min(), g.max(), g.size()
+    # Include baseline offset0 (s0) in the per-variant envelope so s0 is always inside [ymin, ymax]
+    V["ymin"] = np.minimum(V["s0"], g.min())
+    V["ymax"] = np.maximum(V["s0"], g.max())
+    V["dmin"] = V["ymin"] - V["s0"]                             # <= 0
+    V["dmax"] = V["ymax"] - V["s0"]                             # >= 0
+    V["n_shifts"] = g.size()
     V["shifts"] = P.groupby("var_idx").condition.agg(lambda c: ",".join(sorted(c)))
     return V.reset_index()
 

@@ -48,9 +48,10 @@ benchmarks/02_background_invar_brca1/alphagenome1_api/output/raw_tracks_*.parque
 *.tif
 *.tiff
 
-# GPN-Star: code is pushed, results are not part of the reported results
-benchmarks/*/gpn_star/output/
+# GPN-Star (kept locally on HPC only; excluded from Git/GitHub)
+benchmarks/*/gpn_star/
 benchmarks/02_background_invar_brca1/results/metrics_gpn_star*
+environment/gpnstar.yml
 
 # figure-drawing scripts (not needed to reproduce the results)
 benchmarks/make_model_figures.py
