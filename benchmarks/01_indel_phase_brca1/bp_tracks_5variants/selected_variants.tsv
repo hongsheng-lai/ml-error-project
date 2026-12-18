@@ -1,0 +1,23 @@
+call_id	var_idx	family	condition	pos	ref	alt	seq_len	shift	win_start	strand	run	win_end	label	category	consequence	len_change	abs_len_change	set
+117433	100910	baseline	offset0	43093997	G	A	1048576	0	42569709	+	run2	43618285	Benign	Benign SNV	missense_variant	0	0	benign_snv_150
+117434	100910	shift	offset1	43093997	G	A	1048576	1	42569710	+	run2	43618286	Benign	Benign SNV	missense_variant	0	0	benign_snv_150
+203436	100910	shift	offset128	43093997	G	A	1048576	128	42569837	+	run3	43618413	Benign	Benign SNV	missense_variant	0	0	benign_snv_150
+117443	100910	rc	rc	43093997	G	A	1048576	0	42569709	-	run2	43618285	Benign	Benign SNV	missense_variant	0	0	benign_snv_150
+4158	198	baseline	offset0	43057051	C	G	1048576	0	42532763	+	run1	43581339	Pathogenic	Splice SNV	splice_donor_variant	0	0	pathogenic_core_1589
+4164	198	shift	offset1	43057051	C	G	1048576	1	42532764	+	run1	43581340	Pathogenic	Splice SNV	splice_donor_variant	0	0	pathogenic_core_1589
+4167	198	shift	offset128	43057051	C	G	1048576	128	42532891	+	run1	43581467	Pathogenic	Splice SNV	splice_donor_variant	0	0	pathogenic_core_1589
+101929	198	rc	rc	43057051	C	G	1048576	0	42532763	-	run2	43581339	Pathogenic	Splice SNV	splice_donor_variant	0	0	pathogenic_core_1589
+294	14	baseline	offset0	43045728	G	A	1048576	0	42521440	+	run1	43570016	Pathogenic	Nonsense SNV	nonsense	0	0	pathogenic_core_1589
+300	14	shift	offset1	43045728	G	A	1048576	1	42521441	+	run1	43570017	Pathogenic	Nonsense SNV	nonsense	0	0	pathogenic_core_1589
+303	14	shift	offset128	43045728	G	A	1048576	128	42521568	+	run1	43570144	Pathogenic	Nonsense SNV	nonsense	0	0	pathogenic_core_1589
+101809	14	rc	rc	43045728	G	A	1048576	0	42521440	-	run2	43570016	Pathogenic	Nonsense SNV	nonsense	0	0	pathogenic_core_1589
+65930	3142	baseline	offset0	43099827	C	CA	1048576	0	42575539	+	run1	43624115	Pathogenic	Frameshift indel	frameshift_variant	1	1	pathogenic_core_1589
+65936	3142	shift	offset1	43099827	C	CA	1048576	1	42575540	+	run1	43624116	Pathogenic	Frameshift indel	frameshift_variant	1	1	pathogenic_core_1589
+65939	3142	shift	offset128	43099827	C	CA	1048576	128	42575667	+	run1	43624243	Pathogenic	Frameshift indel	frameshift_variant	1	1	pathogenic_core_1589
+103208	3142	rc	rc	43099827	C	CA	1048576	0	42575539	-	run2	43624115	Pathogenic	Frameshift indel	frameshift_variant	1	1	pathogenic_core_1589
+209032	3142	repr	right_plus	43099828	A	AA	1048576	0	42575540	+	run3	43624116	Pathogenic	Frameshift indel	frameshift_variant	1	1	pathogenic_core_1589
+207822	200228	baseline	offset0	43115685	CA	C	1048576	0	42591397	+	run3	43639973	Benign	Benign indel	intron_variant	-1	1	benign_indel_253
+207823	200228	shift	offset1	43115685	CA	C	1048576	1	42591398	+	run3	43639974	Benign	Benign indel	intron_variant	-1	1	benign_indel_253
+207828	200228	shift	offset128	43115685	CA	C	1048576	128	42591525	+	run3	43640101	Benign	Benign indel	intron_variant	-1	1	benign_indel_253
+207830	200228	rc	rc	43115685	CA	C	1048576	0	42591397	-	run3	43639973	Benign	Benign indel	intron_variant	-1	1	benign_indel_253
+209470	200228	repr	right_plus	43115688	AA	A	1048576	0	42591400	+	run3	43639976	Benign	Benign indel	intron_variant	-1	1	benign_indel_253
