@@ -1,0 +1,15 @@
+{
+ "model": "AlphaGenome 1 (hosted API)",
+ "client_version": "2.0.0",
+ "model_version": "default (all folds)",
+ "date": "2026-12-06",
+ "gene": "BRCA1",
+ "scorer": "RECOMMENDED_VARIANT_SCORERS['RNA_SEQ']",
+ "n_tracks": 371,
+ "n_calls_manifest": 19541,
+ "n_scored": 19541,
+ "n_failed": 0,
+ "elapsed_min": 51.6,
+ "tracks_tsv": "results/raw_tracks_alphagenome1_api.tsv",
+ "scores_tsv": "results/raw_scores_alphagenome1_api.tsv"
+}

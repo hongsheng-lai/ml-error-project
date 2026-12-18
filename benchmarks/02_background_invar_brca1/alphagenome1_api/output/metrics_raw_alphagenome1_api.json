@@ -1,0 +1,80 @@
+{
+  "model": "alphagenome1_api",
+  "n_tracks": 371,
+  "n_raw_track_rows": 18085,
+  "n_unique_calls": 18085,
+  "n_pairs": 13174,
+  "n_pairs_scored": 13174,
+  "metrics_definition": {
+    "relative_change_pct": "|s(F|B) - s(F|0)| / |s(F|0)| * 100 (NaN if s(F|0) == 0)",
+    "spearman": "Spearman rank correlation between s(F|0) and s(F|B)"
+  },
+  "by_tier": {
+    "N1": {
+      "stratum": "ALL",
+      "n": 6066,
+      "n_nonzero_s0": 6066,
+      "spearman": 0.9497829639142502,
+      "spearman_p": 0.0,
+      "median_rel_change_pct": 24.29116487195004,
+      "p25_rel_change_pct": 7.290059186645687,
+      "p75_rel_change_pct": 72.23762448446365,
+      "iqr_rel_change_pct": 64.94756529781796
+    },
+    "N2": {
+      "stratum": "ALL",
+      "n": 2718,
+      "n_nonzero_s0": 2718,
+      "spearman": 0.9620776376772243,
+      "spearman_p": 0.0,
+      "median_rel_change_pct": 22.252843283007003,
+      "p25_rel_change_pct": 6.791354548161616,
+      "p75_rel_change_pct": 72.87603705026922,
+      "iqr_rel_change_pct": 66.0846825021076
+    },
+    "N3": {
+      "stratum": "ALL",
+      "n": 2575,
+      "n_nonzero_s0": 2575,
+      "spearman": 0.883696284828347,
+      "spearman_p": 0.0,
+      "median_rel_change_pct": 37.12130079976668,
+      "p25_rel_change_pct": 13.401433078803333,
+      "p75_rel_change_pct": 90.22821150684202,
+      "iqr_rel_change_pct": 76.82677842803868
+    },
+    "P1": {
+      "stratum": "ALL",
+      "n": 625,
+      "n_nonzero_s0": 625,
+      "spearman": 0.6423009255581615,
+      "spearman_p": 5.371887288646244e-74,
+      "median_rel_change_pct": 71.88997691504636,
+      "p25_rel_change_pct": 29.914171686152674,
+      "p75_rel_change_pct": 168.48331273754957,
+      "iqr_rel_change_pct": 138.56914105139688
+    },
+    "P2": {
+      "stratum": "ALL",
+      "n": 1084,
+      "n_nonzero_s0": 1084,
+      "spearman": 0.8665908384484686,
+      "spearman_p": 0.0,
+      "median_rel_change_pct": 33.78808974838203,
+      "p25_rel_change_pct": 13.360953525250018,
+      "p75_rel_change_pct": 86.86804354582874,
+      "iqr_rel_change_pct": 73.50709002057872
+    },
+    "L1": {
+      "stratum": "ALL",
+      "n": 106,
+      "n_nonzero_s0": 106,
+      "spearman": 0.4843988535005214,
+      "spearman_p": 1.4310293744070586e-07,
+      "median_rel_change_pct": 96.71403242638428,
+      "p25_rel_change_pct": 46.48375876590043,
+      "p75_rel_change_pct": 231.43925035428225,
+      "iqr_rel_change_pct": 184.95549158838182
+    }
+  }
+}
