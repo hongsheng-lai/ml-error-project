@@ -8,8 +8,6 @@ All evaluations operate directly on **unnormalized raw track-averaged RNA-seq sc
 
 Reported models use the hosted APIs exclusively: **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium `UBERON:0008367` RNA-seq tracks). Local-weight AlphaGenome 1 runs and legacy MAD-normalized files have been removed.
 
-**Note on GPN-Star:** code for GPN-Star is retained in `gpn_star/` folders for reference, but GPN-Star is excluded from the reported S2F benchmark results because it is an alignment-based model over a few hundred base pairs rather than a long-context S2F model.
-
 ## Repository Overview
 
 | Component | Path | Scope | Models |
@@ -24,7 +22,6 @@ Reported models use the hosted APIs exclusively: **AlphaGenome 1 API** (`alphage
 
 ```bash
 conda env create -f environment/alphagenome2.yml   # AlphaGenome 1/2 hosted APIs, raw evaluation, and CQR
-conda env create -f environment/gpnstar.yml        # optional: gpn_star/ folders
 ```
 
 Place your hosted API key in `<repo>/.env` (or `~/.env`):

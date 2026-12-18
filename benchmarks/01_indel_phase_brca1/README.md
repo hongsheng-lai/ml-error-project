@@ -4,8 +4,6 @@ Where the input window starts, which strand is read, and whether an indel is lef
 
 **Models:** Hosted **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium `UBERON:0008367` RNA-seq tracks). All metrics are computed in unnormalized raw score units via `evaluate_raw.py` (median/IQR relative change % and Spearman $\rho$; no MAD normalization).
 
-**Note on GPN-Star:** `gpn_star/` code is retained for reference only and is excluded from the reported S2F benchmark results.
-
 ## Directory Layout
 
 - `data/` — `variants.tsv`, `calls.tsv`, and `reference/grch38_chr17_41.5-44.7M.fa.gz`

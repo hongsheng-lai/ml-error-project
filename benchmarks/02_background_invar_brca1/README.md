@@ -13,8 +13,6 @@ A variant's predicted effect should remain invariant when unrelated benign varia
 
 **Models:** Hosted **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium tracks). Because the hosted APIs score ALT against GRCh38, length-preserving SNV backgrounds are sent as composite variants using the exact identity $s(F \mid B) = \text{score}(B + F) - \text{score}(B)$. All metrics are computed in unnormalized raw score units by `evaluate_raw.py` (no MAD normalization).
 
-**Note on GPN-Star:** `gpn_star/` code is retained for reference only and is excluded from the reported S2F benchmark results.
-
 ## Directory Layout
 
 - `data/` — `focal.tsv`, `backgrounds.tsv`, `pairs.tsv`, `calls.tsv`, `processed/clinvar_brca1.tsv`, `inputs/` (and gitignored `raw/` ClinVar + 1000G downloads)
