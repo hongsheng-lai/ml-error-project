@@ -1,40 +1,26 @@
-# Benchmark 01 × AlphaGenome 2 (complete)
+# Benchmark 01 × AlphaGenome 2 (Hosted API)
 
-Re-runs benchmark 01 (indel length change × window offset, strand, representation) with AlphaGenome 2 via the
-hosted API, using the shared setup in `../../../models/alphagenome2/`. Same 19,541 calls as AlphaGenome 1
-(`../data/calls.tsv`), so scores are paired by `call_id`.
+Scores all **19,541 calls** of Benchmark 01 (`../data/calls.tsv`) through the hosted AlphaGenome 2 API (`models/alphagenome2/client.py`), paired by `call_id` with `../alphagenome1_api/`.
 
-## Pre-registered score
+## Track Panel & Score
 
-Frozen 2026-11-22 in `models/alphagenome2/conditions/conditions_panel.tsv`, before any call was scored:
-condition UBERON:0008367 (breast epithelium), `GeneMaskLFCScorer(RNA_SEQ, DIFF_MEAN)`, gene BRCA1, all 5 tracks,
-each divided by its MAD over the core pathogenic baseline calls, then averaged. Note this is 5 tracks, while
-AlphaGenome 1's score averages all 371 BRCA1 RNA-seq tracks.
-
-## Files
-
-| file | purpose |
-|---|---|
-| `run.py` | scores each call of `../data/calls.tsv` with `models/alphagenome2/client.py` (windows built as in `../alphagenome1_api/ag_api.py`) |
-| `make_scores.py` | raw tracks → `output/predictions_rna_alphagenome2.tsv` (MAD units) and `output/normalisation.json` |
-| `step01_score.sh` | Slurm job on the `shared` partition (CPU only; the work runs on the API) |
-| `output/raw_tracks_alphagenome2.tsv` | per call, the 5 raw track scores |
-| `output/metrics_alphagenome2.json` | `../evaluate.py` on the predictions |
-| `output/provenance.json` | client version, model version, date, condition, tracks; 19,541/19,541 scored |
-
-## Results (vs offset 0, Spearman ρ)
-
-| | +1 | +64 | +128 | +129 | reverse strand |
-|---|---|---|---|---|---|
-| 1-bp frameshift (n = 428) | −0.41 | 0.78 | 0.998 | −0.46 | 0.15 |
-| AlphaGenome 1, local weights | −0.65 | 0.98 | 0.997 | −0.64 | 0.66 |
-
-Left- vs right-aligned indels: ρ 0.013 (AlphaGenome 1: 0.044). The 128-bp period persists; strand agreement is
-worse than AlphaGenome 1.
+Frozen in `models/alphagenome2/conditions/conditions_panel.tsv`: condition `UBERON:0008367` (breast epithelium), `GeneMaskLFCScorer(RNA_SEQ, DIFF_MEAN)`, gene `BRCA1`, all **5 tracks**. Downstream evaluation (`../evaluate_raw.py`) averages the 5 tracks directly in raw units (no MAD normalization).
 
 ## Run
 
 ```bash
 conda activate alphagenome2
-sbatch step01_score.sh      # run.py + make_scores.py + ../evaluate.py; cached, resumable
+sbatch step01_score.sh                            # runs run.py (cached, resumable)
+python ../evaluate_raw.py --model alphagenome2_api
 ```
+
+## Outputs (`output/`)
+
+| File | Contents |
+|---|---|
+| `raw_tracks_alphagenome2.tsv` | 19,541 calls × 5 raw `UBERON:0008367` RNA-seq track scores |
+| `raw_scores_alphagenome2_api.tsv` | Unnormalized mean across the 5 tracks per `call_id` |
+| `per_call_rel_change_alphagenome2_api.tsv` | Per-call baseline $s_0$, shifted score $y$, and relative change (%) |
+| `subgroup_metrics_raw_alphagenome2_api.tsv` | Per-subgroup × condition × shift-family median/IQR relative change (%) and Spearman $\rho$ |
+| `metrics_raw_alphagenome2_api.json` | Full structured summary JSON |
+| `provenance.json` / `errors.tsv` | Client/model version, condition panel, and error log (19,541/19,541 scored) |

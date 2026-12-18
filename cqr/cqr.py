@@ -5,8 +5,8 @@ conformity score E = max(q_lo(x) - y, y - q_hi(x)); with n calibration points in
 Q = the ceil((n+1)(1-alpha))-th smallest E; the interval for a new x is [q_lo(x) - Q, q_hi(x) + Q].
 Mondrian: Q is computed separately per variant group, so coverage holds within each group, not only overall.
 """
-from __future__ import annotations
 
+from __future__ import annotations
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
