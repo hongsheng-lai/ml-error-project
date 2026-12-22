@@ -2,7 +2,7 @@
 
 Where the input window starts, which strand is read, and whether an indel is left- or right-aligned should not alter a variant's predicted effect. This benchmark evaluates **1,992 ClinVar BRCA1 variants** (1,589 Pathogenic, 253 Benign indels, 150 Benign SNVs; GRCh38, ClinVar 2026-10-04) across **19,541 calls** spanning **4 shift families** (`window_offset`, `large_offset`, `reverse_complement`, `indel_alignment`) and **10 variant subgroups**.
 
-**Models:** Hosted **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium `UBERON:0008367` RNA-seq tracks). All metrics are computed in unnormalized raw score units via `evaluate_raw.py` (median/IQR relative change % and Spearman $\rho$; no MAD normalization).
+**Models:** Hosted **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium `UBERON:0008367` RNA-seq tracks). All metrics are computed in unnormalized raw score units via `evaluate_raw.py` (median/IQR relative change % and Spearman $\rho$; no MAD normalization). Two further arms are local rather than hosted: **Borzoi** (`borzoi/`, W = 524,288 bp, `johahi/borzoi-replicate-{0..3}`) and **Cerberus** (`cerberus/`, W = 786,432 bp, pooling to 32 bp instead of 128 bp), both scored as the mean logSED over their *BRCA1* RNA tracks on the MANE Select exon bins; their scorers live in [`models/`](../../models) and each arm directory holds the manifest builders, the analysis and the resulting per-call scores.
 
 ## Directory Layout
 

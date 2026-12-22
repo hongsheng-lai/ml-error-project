@@ -32,7 +32,6 @@ Negative and positive controls are matched in distance, so that only the biology
 
 ```bash
 python course_report/analysis_bg_raw.py     # -> results/bg_raw_units.json
-python course_report/tables_bg_raw.py       # -> tables/{tab_bg,tab_bg_head,macros_bg}.tex
 ```
 
 Needs only `numpy` and `pandas`; every input is in this repository.
@@ -44,13 +43,17 @@ Needs only `numpy` and `pandas`; every input is in this repository.
 | `../benchmarks/02_background_invar_brca1/data/{calls,pairs,focal}.tsv` | the frozen benchmark-02 dataset |
 | `../benchmarks/02_background_invar_brca1/alphagenome1_api/output/raw_scores_alphagenome1_api.tsv` | AlphaGenome 1, raw gene-mask LFC averaged over 371 *BRCA1* RNA-seq tracks |
 | `../benchmarks/02_background_invar_brca1/alphagenome2_api/output/raw_scores_alphagenome2_api.tsv` | AlphaGenome 2, raw, 5 breast-epithelium tracks |
-| `data/bg_scores_borzoi.tsv`, `data/bg_scores_cerberus.tsv` | Borzoi and Cerberus, one raw scalar per benchmark-02 call |
+| `../benchmarks/02_background_invar_brca1/borzoi/output/scores_borzoi.tsv` | Borzoi, one raw scalar per benchmark-02 call |
+| `../benchmarks/02_background_invar_brca1/cerberus/output/scores_cerberus.tsv` | Cerberus, same |
 | `data/floor_offset128_raw.tsv` | benchmark-01 offset 0 and +128 bp raw scores, per variant and model |
 
 **Borzoi and Cerberus** are scored as the mean logSED over their *BRCA1* RNA tracks on the 32-bp bins
 spanning the 23 exons of the MANE Select transcript, with the same composite-variant identity
-s(F|B) = score(B+F) − score(B) the hosted AlphaGenome arms use. Their runs are local (no hosted
-API), so only the resulting per-call scalars are carried here.
+s(F|B) = score(B+F) − score(B) the hosted AlphaGenome arms use. Those arms are local rather than
+hosted: the scorers are in [`models/borzoi`](../models/borzoi) and
+[`models/cerberus`](../models/cerberus), their manifests and results under each benchmark's own
+`borzoi/` and `cerberus/` directory, and `models/collect_logsed_scores.py` reduces the per-shard
+outputs to one scalar per call.
 
 **`data/floor_offset128_raw.tsv`** gives, for each of the 1,992 benchmark-01 *BRCA1* variants and
 each model, the raw score at the default window (`s_offset0`) and at the `+128` bp window
@@ -63,7 +66,7 @@ stacks; the other three are `stack = original`.
 
 ## Result
 
-Median |change| in raw score units ×10⁻³ (the body of the report's Table 4):
+Median absolute change in raw score units ×10⁻³:
 
 ```
                                              AG1  AG2   BZ   CB

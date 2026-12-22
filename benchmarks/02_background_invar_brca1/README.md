@@ -11,7 +11,7 @@ A variant's predicted effect should remain invariant when unrelated benign varia
 | **P2** | Positive control | Second premature stop codon (`second_stop_near`, `second_stop_far`) | 1,084 |
 | **L1** | Descriptive | ClinVar-observed adjacent clinical MNVs split into symmetric `(focal, bg)` pairs | 106 |
 
-**Models:** Hosted **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium tracks). Because the hosted APIs score ALT against GRCh38, length-preserving SNV backgrounds are sent as composite variants using the exact identity $s(F \mid B) = \text{score}(B + F) - \text{score}(B)$. All metrics are computed in unnormalized raw score units by `evaluate_raw.py` (no MAD normalization).
+**Models:** Hosted **AlphaGenome 1 API** (`alphagenome1_api/`, 371 BRCA1 RNA-seq tracks) and **AlphaGenome 2 API** (`alphagenome2_api/`, 5 breast-epithelium tracks). Because the hosted APIs score ALT against GRCh38, length-preserving SNV backgrounds are sent as composite variants using the exact identity $s(F \mid B) = \text{score}(B + F) - \text{score}(B)$. All metrics are computed in unnormalized raw score units by `evaluate_raw.py` (no MAD normalization). Two further arms are local rather than hosted: **Borzoi** (`borzoi/`, W = 524,288 bp, `johahi/borzoi-replicate-{0..3}`) and **Cerberus** (`cerberus/`, W = 786,432 bp, pooling to 32 bp instead of 128 bp), both scored as the mean logSED over their *BRCA1* RNA tracks on the MANE Select exon bins; their scorers live in [`models/`](../../models) and each arm directory holds the manifest builders, the analysis and the resulting per-call scores.
 
 ## Directory Layout
 

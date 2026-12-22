@@ -23,11 +23,17 @@ Inputs (all in this repository):
   benchmarks/02_background_invar_brca1/data/{calls,pairs,focal}.tsv
   benchmarks/02_background_invar_brca1/alphagenome1_api/output/raw_scores_alphagenome1_api.tsv
   benchmarks/02_background_invar_brca1/alphagenome2_api/output/raw_scores_alphagenome2_api.tsv
-  course_report/data/bg_scores_{borzoi,cerberus}.tsv     one raw scalar per call, as above
+  benchmarks/02_background_invar_brca1/borzoi/output/scores_borzoi.tsv       one raw scalar per call
+  benchmarks/02_background_invar_brca1/cerberus/output/scores_cerberus.tsv   one raw scalar per call
   course_report/data/floor_offset128_raw.tsv             Benchmark 01 offset 0 and +128 bp, raw
 
 Output:
   course_report/results/bg_raw_units.json
+
+Each arm's scores are produced by its own pipeline: models/{borzoi,cerberus}/run_<model>.py on the
+manifest built by benchmarks/02_background_invar_brca1/<model>/manifests/02_manifest_bg.py, reduced
+to one scalar per call by models/collect_logsed_scores.py. The AlphaGenome arms come through the
+hosted APIs, evaluated by the benchmark's own evaluate_raw.py.
 
 Run from anywhere:  python course_report/analysis_bg_raw.py
 """
@@ -46,8 +52,8 @@ B2 = ROOT / "benchmarks" / "02_background_invar_brca1"
 MODELS = {
     "alphagenome1_api": B2 / "alphagenome1_api" / "output" / "raw_scores_alphagenome1_api.tsv",
     "alphagenome2_api": B2 / "alphagenome2_api" / "output" / "raw_scores_alphagenome2_api.tsv",
-    "borzoi": HERE / "data" / "bg_scores_borzoi.tsv",
-    "cerberus": HERE / "data" / "bg_scores_cerberus.tsv",
+    "borzoi": B2 / "borzoi" / "output" / "scores_borzoi.tsv",
+    "cerberus": B2 / "cerberus" / "output" / "scores_cerberus.tsv",
 }
 NEAR_BANDS = ["b1", "b2", "b3"]
 FAR_BAND = "b7"
