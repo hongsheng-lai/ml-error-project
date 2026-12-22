@@ -15,6 +15,7 @@ Reported models use the hosted APIs exclusively: **AlphaGenome 1 API** (`alphage
 | **Benchmark 01** | [`benchmarks/01_indel_phase_brca1`](benchmarks/01_indel_phase_brca1) | Input-representation shifts (window offset `+1..+129 bp`, `+100 kb`, reverse complement, indel alignment) across 1,992 ClinVar BRCA1 variants (19,541 calls) + 1-Mb base-pair tracks (`bp_tracks_5variants/`) | AlphaGenome 1 API & 2 API |
 | **Benchmark 02** | [`benchmarks/02_background_invar_brca1`](benchmarks/02_background_invar_brca1) | Background invariance vs. epistasis across 6 tiers (`N1`–`N3`, `P1`–`P2`, `L1`; 1,497 focal BRCA1 SNVs, 13,174 pairs) + 1-Mb base-pair tracks (`bp_tracks_6pairs/`) | AlphaGenome 1 API & 2 API |
 | **Per-Variant CQR** | [`cqr/`](cqr) | Residualized Mondrian conformalized quantile regression (`--mode variant`): one calibrated 90% simultaneous prediction interval per variant in raw score units + instability flag | AlphaGenome 1 API & 2 API |
+| **Course Report** | [`course_report/`](course_report) | Background shifts in raw score units read against the `+128 bp` grid-aligned floor of Benchmark 01: one median absolute change per control, negative and positive controls matched by distance (same codon / near / far) | AlphaGenome 1 & 2 API, Borzoi, Cerberus |
 | **Shared Clients** | [`models/`](models) | Cached hosted API clients (`alphagenome1/client.py`, `alphagenome2/client.py`), condition panels, and GENCODE v46 reference | — |
 | **Pilot Study** | [`pilot_study/`](pilot_study) | Self-contained 12-variant BRCA1 sanity study comparing AlphaGenome splicing quantiles and AVI scores against ClinVar classes | — |
 
@@ -45,8 +46,13 @@ cd ../02_background_invar_brca1
 python evaluate_raw.py --model alphagenome1_api
 python evaluate_raw.py --model alphagenome2_api
 
+# Course report: background shifts in raw units vs the +128 bp floor (4 models)
+cd ../../course_report
+python analysis_bg_raw.py
+python tables_bg_raw.py
+
 # Per-variant CQR (90% simultaneous prediction intervals in raw score units)
-cd ../../cqr
+cd ../cqr
 python run.py --pred alphagenome1_api_raw --mode variant
 python run.py --pred alphagenome2_api_raw --mode variant
 ```
