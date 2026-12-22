@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Benchmark 02 (background shifts) in raw score units, read against the +128 bp grid floor.
 
-This is the analysis behind the background-shift table of the course report
-("Are Sequence-to-Function Models Robust under Context Shifts for Variant Effect Predictions?").
-It reduces the 13,174 focal-background pairs of Benchmark 02 to one quantity per control, the
+Reduces the 13,174 focal-background pairs of Benchmark 02 to one quantity per control, the
 median |s(F|B) - s(F|0)| in each model's raw score units, and compares it with one reference, the
 median |D(+128 bp) - D(0)| of Benchmark 01: the movement a biologically neutral, grid-aligned
 window shift already produces in the same model. The +128 bp shift is one full pooling period for
@@ -19,23 +17,24 @@ differs):
   near (3-245 bp)       N1 bands b1-b3
   far (~135 kb)         N1 band b7
 
-Inputs (all in this repository):
-  benchmarks/02_background_invar_brca1/data/{calls,pairs,focal}.tsv
-  benchmarks/02_background_invar_brca1/alphagenome1_api/output/raw_scores_alphagenome1_api.tsv
-  benchmarks/02_background_invar_brca1/alphagenome2_api/output/raw_scores_alphagenome2_api.tsv
-  benchmarks/02_background_invar_brca1/borzoi/output/scores_borzoi.tsv       one raw scalar per call
-  benchmarks/02_background_invar_brca1/cerberus/output/scores_cerberus.tsv   one raw scalar per call
-  course_report/data/floor_offset128_raw.tsv             Benchmark 01 offset 0 and +128 bp, raw
+Inputs (all in this repository, paths relative to this benchmark):
+  data/{calls,pairs,focal}.tsv
+  alphagenome1_api/output/raw_scores_alphagenome1_api.tsv
+  alphagenome2_api/output/raw_scores_alphagenome2_api.tsv
+  borzoi/output/scores_borzoi.tsv        one raw scalar per call
+  cerberus/output/scores_cerberus.tsv    one raw scalar per call
+  data/floor_offset128_raw.tsv           Benchmark 01 offset 0 and +128 bp raw scores, per variant
+                                         and model; the floor is the median |+128 bp - 0| over the
+                                         Pathogenic SNVs, the class every focal variant here is in
 
 Output:
-  course_report/results/bg_raw_units.json
+  results/bg_raw_units.json
 
-Each arm's scores are produced by its own pipeline: models/{borzoi,cerberus}/run_<model>.py on the
-manifest built by benchmarks/02_background_invar_brca1/<model>/manifests/02_manifest_bg.py, reduced
-to one scalar per call by models/collect_logsed_scores.py. The AlphaGenome arms come through the
-hosted APIs, evaluated by the benchmark's own evaluate_raw.py.
+Each local arm's scores are produced by its own pipeline: models/{borzoi,cerberus}/run_<model>.py on
+the manifest built by <model>/manifests/02_manifest_bg.py, reduced to one scalar per call by
+models/collect_logsed_scores.py. The AlphaGenome arms come through the hosted APIs.
 
-Run from anywhere:  python course_report/analysis_bg_raw.py
+Run from anywhere:  python benchmarks/02_background_invar_brca1/analysis_bg_raw.py
 """
 from __future__ import annotations
 
@@ -45,9 +44,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
-HERE = ROOT / "course_report"
-B2 = ROOT / "benchmarks" / "02_background_invar_brca1"
+B2 = Path(__file__).resolve().parent
+ROOT = B2.parent.parent
 
 MODELS = {
     "alphagenome1_api": B2 / "alphagenome1_api" / "output" / "raw_scores_alphagenome1_api.tsv",
@@ -62,7 +60,7 @@ NCODON = "aa_unchanged"                                  # same codon, cannot in
 
 C = pd.read_csv(B2 / "data" / "calls.tsv", sep="\t", keep_default_na=False)
 P = pd.read_csv(B2 / "data" / "pairs.tsv", sep="\t", keep_default_na=False)
-FL = pd.read_csv(HERE / "data" / "floor_offset128_raw.tsv", sep="\t")
+FL = pd.read_csv(B2 / "data" / "floor_offset128_raw.tsv", sep="\t")
 
 
 def med_abs(x) -> float:
@@ -117,9 +115,9 @@ for model, path in MODELS.items():
 OUT["counts"] = {"n_focal": int(P.focal_id.nunique()), "n_pairs": int(len(P)),
                  "n_positive_pairs": int(P.tier.isin(["P1", "P2"]).sum()),
                  "by_tier": {k: int(v) for k, v in P.tier.value_counts().items()}}
-(HERE / "results").mkdir(exist_ok=True)
-json.dump(OUT, open(HERE / "results" / "bg_raw_units.json", "w"), indent=1)
-print("wrote", HERE / "results" / "bg_raw_units.json")
+(B2 / "results").mkdir(exist_ok=True)
+json.dump(OUT, open(B2 / "results" / "bg_raw_units.json", "w"), indent=1)
+print("wrote", B2 / "results" / "bg_raw_units.json")
 
 hdr = f"{'':34s}" + "".join(f"{m.replace('_api',''):>12s}" for m in MODELS)
 print(hdr)
